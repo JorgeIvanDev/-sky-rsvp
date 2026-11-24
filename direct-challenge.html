@@ -189,5 +189,7 @@ window.addEventListener('message',event=>{
 });
 // Review only an estimate from the original solo engine; never auto-submit or assert a verified catch.
 try{const raw=sessionStorage.getItem('cnidaria-gauntlet-estimate-v1');const e=raw&&JSON.parse(raw);const match=new URLSearchParams(location.search).get('match');if(e&&match&&e.challenge===match&&e.catchLike===true&&e.handCatchVerified===false&&e.postImpactCoverage==='observed_350ms'&&Number.isFinite(e.at)&&e.at<=Date.now()&&Date.now()-e.at<15*60*1000&&Number.isInteger(e.estimatedMs)&&e.estimatedMs>=100&&e.estimatedMs<=15000){const note=$('motion-estimate-note');note.textContent='Original engine returned an estimated '+e.estimatedMs+' ms. This is NOT a verified hand catch. Review before submitting any beta result.';const btn=$('use-motion-estimate');btn.dataset.estimatedMs=String(e.estimatedMs);btn.hidden=false;btn.textContent='Review original engine estimate';sessionStorage.removeItem('cnidaria-gauntlet-estimate-v1')}}catch{}
-if(session){run(refresh);if(invite)run(preview)}else $('identity').textContent='Sign in with Google to create or accept a challenge';
+if(session){run(refresh);if(invite)run(preview)}else{$('identity').textContent='Sign in with Google to create or accept a challenge';
+ // Signed-out recipients: preview needs a session, so never leave the card on "Loading invitation…".
+ if(invite){$('details').textContent='A friend challenged you. Sign in with Google to see the challenge and accept or decline. This invitation stays saved through sign-in.';$('accept').disabled=$('decline').disabled=true;$('invite-status').textContent='Just want to play first? PLAY NOW needs no account.'}}
 </script></body></html>
