@@ -6,7 +6,11 @@ CNIDARIA is an evolving browser-based experiment: play the original toss game, c
 
 ## Start here if taking over this project
 
-**[Read the next-chat rescue handoff](docs/NEXT-CHAT-HANDOFF.md)** before modifying the app. It documents the original CNIDARIA spirit and artwork, the beloved cinematic green opening, unresolved iPhone/Safari login/invitation/leaderboard issues, confirmed backend evidence, and a strict verification-first recovery plan. **A successful deploy is not proof the user flow works.**
+**[Read the founder's constitution](docs/CNIDARIA-CONSTITUTION.md) first.** It governs all product and engineering work and takes precedence over generic recommendations. [`AGENTS.md`](AGENTS.md) explains how it applies to this codebase, including open founder decisions that must not be resolved unilaterally.
+
+**PLAY ONLINE. MEET OFFLINE.** The game is the doorway. The human network is the product.
+
+Then **[read the next-chat rescue handoff](docs/NEXT-CHAT-HANDOFF.md)** before modifying the app. It documents the original CNIDARIA spirit and artwork, the beloved cinematic green opening, unresolved iPhone/Safari login/invitation/leaderboard issues, confirmed backend evidence, and a strict verification-first recovery plan. **A successful deploy is not proof the user flow works.**
 
 ## Try it
 
@@ -33,10 +37,11 @@ CNIDARIA is an evolving browser-based experiment: play the original toss game, c
 This repository uses Node's built-in test runner. Run all root and nested tests from a checkout:
 
 ```sh
-node --test *.test.mjs tests/*.test.mjs
+node --test *.test.mjs tests/*.test.mjs tests/*.test.cjs rsvp/*.test.mjs wallet/*.test.mjs
+node tests/motion-regression.js && node tests/engine-sanity.js
 ```
 
-GitHub Actions also runs targeted motion, direct-challenge, RSVP security and Pages workflows. See [build status](https://github.com/JorgeIvanDev/-sky-rsvp/actions). A successful Pages deployment does **not** establish that physical phone testing or cross-device flows are complete.
+The **Full regression suite** workflow runs exactly this on every push and pull request. GitHub Actions also runs targeted motion, direct-challenge, RSVP security and Pages workflows. See [build status](https://github.com/JorgeIvanDev/-sky-rsvp/actions). A successful Pages deployment does **not** establish that physical phone testing or cross-device flows are complete.
 
 ## Roadmap
 
@@ -48,4 +53,4 @@ GitHub Actions also runs targeted motion, direct-challenge, RSVP security and Pa
 
 ## Contributing
 
-Keep changes small, include regression tests, preserve existing invitation URLs, and avoid publishing sensitive tokens, guest data or location traces. See `docs/` for project notes. This is an active prototype, not a production-certified game.
+Follow the [constitution](docs/CNIDARIA-CONSTITUTION.md). Keep changes small, include regression tests, preserve existing invitation URLs, and avoid publishing sensitive tokens, guest data or location traces. See `docs/` for project notes. This is an active prototype, not a production-certified game.
