@@ -1,95 +1,75 @@
 <!doctype html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#010603"><title>CNIDARIA — Enter the Game</title>
 <style>
-:root{color-scheme:dark;font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace}*{box-sizing:border-box}html,body{margin:0;width:100%;height:100%;overflow:hidden;background:#010603;color:#bcffcf}canvas{position:fixed;inset:0;width:100%;height:100%;display:block}#scan{position:fixed;inset:0;pointer-events:none;background:repeating-linear-gradient(0deg,transparent 0 3px,#0003 4px 5px);opacity:.5}#shade{position:fixed;inset:0;pointer-events:none;background:radial-gradient(ellipse at center,transparent 10%,#010603a0 90%)}main{position:relative;z-index:2;min-height:100dvh;display:flex;align-items:center;justify-content:center;padding:24px;text-align:center}section{width:min(100%,480px);padding:28px 22px 30px;border:1px solid #1e6b3b;background:#010b07e8;box-shadow:0 0 90px #00e65b26,0 20px 70px #000b;border-radius:20px;backdrop-filter:blur(5px)}.status{font-size:11px;letter-spacing:.27em;color:#68df8c}.orb{width:112px;height:112px;margin:15px auto 24px;border:1px solid #4afe8b;border-radius:50%;display:grid;place-items:center;box-shadow:0 0 40px #00ff6b44,inset 0 0 25px #00ff6b22;animation:float 3.5s ease-in-out infinite}.orb span{font-size:43px;color:#7dffa3;text-shadow:0 0 25px #00ff66;animation:pulse 2.2s infinite}h1{font-size:clamp(36px,10vw,62px);margin:0;letter-spacing:.11em;text-shadow:0 0 22px #20ff7870}p{line-height:1.55;color:#8dcda5}a,button{display:block;width:100%;border:1px solid #5cff9b;border-radius:12px;padding:18px 14px;margin-top:14px;font:900 17px inherit;letter-spacing:.13em;text-decoration:none;cursor:pointer}a{background:#a3ffbd;color:#00250e;box-shadow:0 0 25px #00ff4a35}button{background:#062014;color:#b3ffce}button:focus-visible,a:focus-visible{outline:3px solid #fff;outline-offset:4px}#opts{display:none;margin-top:12px;padding:12px;border:1px solid #235b37;border-radius:10px}#opts.open{display:block}label{display:block;padding:10px}.foot{font-size:10px;letter-spacing:.12em;margin-top:24px}@keyframes float{50%{transform:translateY(-12px)}}@keyframes pulse{50%{opacity:.45}}@media(prefers-reduced-motion:reduce){.orb,.orb span{animation:none}}
+:root{color-scheme:dark;font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace}*{box-sizing:border-box}html,body{margin:0;height:100%;background:#010603;color:#bcffcf}canvas{position:fixed;inset:0;width:100%;height:100%;}#scan{position:fixed;inset:0;pointer-events:none;background:repeating-linear-gradient(0deg,transparent 0 3px,#0003 4px 5px);opacity:.5}#shade{position:fixed;inset:0;pointer-events:none;background:radial-gradient(ellipse at center,transparent 10%,#010603a0 90%)}main{position:relative;z-index:2;min-height:100dvh;display:flex;justify-content:center;padding:24px;text-align:center}section{width:min(100%,480px);padding:28px 22px 30px;border:1px solid #1e6b3b;border-radius:20px;}.status{font-size:11px;letter-spacing:.27em;color:#68df8c}.orb{height:112px;margin:15px auto 24px;border-radius:50%;display:grid;place-items:center;}h1{margin:0;letter-spacing:.11em;text-shadow:0 0 22px #20ff7870}p{line-height:1.55;color:#8dcda5}a,button{display:block;width:100%;border:1px solid #5cff9b;border-radius:12px;padding:18px 14px;margin-top:14px;letter-spacing:.13em;text-decoration:none;cursor:pointer}a{background:#a3ffbd;color:#00250e;box-shadow:0 0 25px #00ff4a35}button{color:#b3ffce}button:focus-visible,a:focus-visible{outline:3px solid #fff;outline-offset:4px}#opts{display:none;margin-top:12px;padding:12px;border:1px solid #235b37;border-radius:10px}#opts.open{display:block}label{display:block;padding:10px}.foot{font-size:10px;letter-spacing:.12em;margin-top:24px}@media(prefers-reduced-motion:reduce){}
 
 /* Cinematic Natas awakening: no rain before the reveal. */
-#rain{opacity:0;transition:opacity .7s ease}body.ready #rain{opacity:0}body.entering #rain{opacity:1}
-#scan,#shade{z-index:1}section{position:relative;background:transparent;border-color:transparent;box-shadow:none;backdrop-filter:none;transition:opacity .4s ease}
-.orb{transform:scale(.06);opacity:0;animation:awaken 4.2s ease-in-out forwards;filter:drop-shadow(0 0 14px #30ff80)}
-.orb span{font-size:43px}h1,.status,section>p,.foot,#start,#options{opacity:0;animation:reveal .6s ease-out 4.3s forwards}
-#skip{position:fixed;right:16px;top:calc(14px + env(safe-area-inset-top));z-index:8;width:auto;padding:10px 14px;font-size:12px;background:#001a0bda;border:1px solid #387b4e;opacity:1;animation:none}
+#rain{transition:opacity .7s ease}
+#scan,#shade{z-index:1}section{position:relative;border-color:transparent;transition:opacity .4s ease}
+
+h1,.status,section>p,.foot,#start,#options{opacity:0;animation:reveal .6s ease-out 4.3s forwards}
+#skip{position:fixed;right:16px;top:calc(14px + env(safe-area-inset-top));z-index:8;width:auto;padding:10px 14px;font-size:12px;background:#001a0bda;border:1px solid #387b4e;}
 #transition{position:fixed;inset:0;z-index:7;pointer-events:none;opacity:0;background:radial-gradient(circle,#28ff7a2b,#000 80%);transition:opacity .5s ease}
-body.entering #transition{opacity:1}
+
 body.entering section{opacity:0}
-@keyframes awaken{0%{transform:scale(.03) translateY(40px);opacity:0}8%{opacity:.9;transform:scale(.13)}13%{opacity:.2;transform:scale(.06)}20%{opacity:1;transform:scale(.2)}25%{opacity:.3;transform:scale(.11)}33%{opacity:1;transform:scale(.32)}39%{transform:scale(.23)}47%{transform:scale(.53) translateY(10px)}64%{transform:scale(.8)}82%{transform:scale(1.12)}100%{transform:scale(1);opacity:1}}
+
 @keyframes reveal{to{opacity:1}}
-@media(prefers-reduced-motion:reduce){.orb,h1,.status,section>p,.foot,#start,#options{animation:none;opacity:1;transform:none}#rain{display:none}}
+@media(prefers-reduced-motion:reduce){.orb,h1,.status,section>p,.foot,#start,#options{animation:none;opacity:1;}#rain{display:none}}
 /* Abyss-first sequence: ominous accelerated pulses, then friendly reveal */
 body{background:#000}#rain{background:#000}
-.orb{width:142px;height:142px;border-color:#48ff8b;box-shadow:0 0 34px #1eff6730,inset 0 0 26px #1eff6725;animation:deepPulse 6.8s cubic-bezier(.2,.1,.3,1) both}
-.orb span{font-size:64px;filter:blur(5px);animation:creatureFocus 6.8s ease both}
+.orb{width:142px;height:142px;}
+
 section{padding-top:30px}h1{font-size:clamp(30px,9vw,54px)}
 section>p,.status,.foot{display:none}
 h1,#start,#options{animation:reveal .55s ease-out 6.9s both}
-@keyframes deepPulse{
-0%{opacity:0;transform:translateY(90px) scale(.02);filter:blur(20px)}
-12%{opacity:.42;transform:translateY(75px) scale(.10);filter:blur(15px)}
-16%{opacity:.08;transform:translateY(75px) scale(.055);filter:blur(17px)}
-28%{opacity:.58;transform:translateY(60px) scale(.21);filter:blur(12px)}
-32%{opacity:.12;transform:translateY(60px) scale(.13);filter:blur(15px)}
-42%{opacity:.68;transform:translateY(42px) scale(.35);filter:blur(9px)}
-46%{opacity:.18;transform:translateY(42px) scale(.25);filter:blur(12px)}
-55%{opacity:.8;transform:translateY(25px) scale(.53);filter:blur(7px)}
-59%{opacity:.32;transform:translateY(25px) scale(.42);filter:blur(9px)}
-69%{opacity:1;transform:translateY(8px) scale(.78);filter:blur(4px)}
-75%{opacity:.64;transform:translateY(8px) scale(.70);filter:blur(5px)}
-88%{opacity:1;transform:translateY(-8px) scale(1.08);filter:blur(0)}
-100%{opacity:1;transform:translateY(0) scale(1);filter:blur(0)}
-}
-@keyframes creatureFocus{0%,65%{opacity:.25;filter:blur(9px)}90%,100%{opacity:1;filter:blur(0)}}
-@media(prefers-reduced-motion:reduce){.orb,.orb span,h1,#start,#options{animation:none;opacity:1;transform:none;filter:none}}
 
-.natas-creature{width:120px;height:130px;overflow:visible;filter:drop-shadow(0 0 14px #22ff7788);animation:creatureFocus 4.4s ease both}
-.natas-creature .face{opacity:0;animation:reveal .4s ease 6.3s forwards}
-.natas-creature .tentacles{transform-origin:80px 99px;animation:drift 2.6s ease-in-out infinite alternate}
-@keyframes drift{to{transform:rotate(7deg) translateX(3px)}}
-.orb{border:0;box-shadow:0 0 60px #00ff6620,inset 0 0 30px #00ff6612}
-@media(prefers-reduced-motion:reduce){.natas-creature,.natas-creature .face,.natas-creature .tentacles{animation:none;opacity:1}}
+
+@media(prefers-reduced-motion:reduce){.orb,.orb span,h1,#start,#options{animation:none;}}
+@media(prefers-reduced-motion:reduce){}
 
 /* Game appears behind a dissolving digital veil after START */
-#game-preview{position:fixed;inset:0;width:100%;height:100%;border:0;z-index:0;opacity:0;pointer-events:none;background:#000;transition:opacity .7s ease .45s}
-body.entering #game-preview{opacity:1;z-index:4}
-body.entering #rain{z-index:5;opacity:1;animation:rainDissolve 2.1s ease-in forwards}
+#game-preview{position:fixed;width:100%;height:100%;border:0;z-index:0;opacity:0;pointer-events:none;background:#000;transition:opacity .7s ease .45s}
+
+
 body.entering #shade,body.entering #scan{opacity:0;transition:opacity .4s}
-body.entering #transition{opacity:0}
+
 body.entering #skip{display:none}
-@keyframes rainDissolve{0%{opacity:0}30%{opacity:.95}62%{opacity:.8}100%{opacity:0}}
+
 
 /* The original repository coffee emblem turns into Natas; his eyes are the surprise. */
-.natas-flip{position:relative;width:132px;height:150px;transform-style:preserve-3d;animation:natasTurn 8.4s ease-in-out both}
-.natas-flip>svg,.natas-flip>img{position:absolute;inset:0;width:100%;height:100%;backface-visibility:hidden;-webkit-backface-visibility:hidden}
-.natas-flip .natas-coffee{object-fit:contain;filter:drop-shadow(0 0 10px #42ff8b88)}
-.natas-flip .natas-creature{transform:rotateY(180deg);animation:none}
-.natas-flip .natas-creature .face{animation:reveal .4s ease 7.5s forwards}
-@keyframes natasTurn{0%,66%{transform:rotateY(0)}73%{transform:rotateY(92deg) scale(.85)}84%,100%{transform:rotateY(180deg)}}
-.orb{animation-duration:8.4s}
-h1,#start,#options{animation-delay:8.4s}
-@media(prefers-reduced-motion:reduce){.natas-flip{animation:none;transform:rotateY(180deg)}.natas-flip .natas-creature .face{animation:none;opacity:1}}
+.natas-flip{position:relative;width:132px;height:150px;}
+.natas-flip>svg,.natas-flip>img{position:absolute;inset:0;width:100%;height:100%;-webkit-backface-visibility:hidden}
+.natas-flip .natas-coffee{object-fit:contain;}
+
+
+
+
+
+@media(prefers-reduced-motion:reduce){}
 /* Keep the actual repository emblem as the front face of Natas. */
-.natas-flip .natas-coffee{transform:translateZ(1px)}
+
 @media(prefers-reduced-motion:reduce){.natas-flip .natas-coffee{visibility:hidden}}
 
 /* Natas director's cut: handle on screen-right, head-over-heels flip, delayed eyes and wave. */
-.natas-flip .natas-coffee{transform:scaleX(-1) translateZ(1px);filter:drop-shadow(0 0 8px #42ff8b99)}
-.natas-flip .natas-creature{transform:rotateX(180deg);filter:drop-shadow(0 0 10px #33ff8a88)}
-.natas-flip{animation:natasSomersault var(--intro-length,10.8s) cubic-bezier(.45,.05,.22,1) both}
-.orb{animation-duration:var(--intro-length,10.8s)}
+
+
+
+
 h1,#start,#options{animation-delay:var(--intro-length,10.8s)}
-.natas-flip .natas-creature .face{opacity:0;animation:eyesOpen .55s ease calc(var(--intro-length,10.8s) * .90) both}
-.natas-flip .natas-arm{transform-origin:120px 105px;animation:headScratch 1.1s ease-in-out calc(var(--intro-length,10.8s) * .91) 2 alternate both}
-@keyframes natasSomersault{0%,68%{transform:rotateX(0)}76%{transform:rotateX(90deg) scale(.84)}88%,100%{transform:rotateX(180deg)}}
-@keyframes eyesOpen{from{opacity:0;transform:scaleY(.08);transform-origin:80px 77px}to{opacity:1;transform:scaleY(1)}}
-@keyframes headScratch{0%{transform:rotate(-12deg)}50%{transform:rotate(12deg)}100%{transform:rotate(-8deg)}}
+
+
+
+
+
 body.short{--intro-length:5.8s}
 body.long{--intro-length:10.8s}
-@media(prefers-reduced-motion:reduce){.natas-flip{animation:none;transform:rotateX(180deg)}.natas-flip .natas-creature .face,.natas-flip .natas-arm{animation:none;opacity:1}}
+@media(prefers-reduced-motion:reduce){}
 
 /* Director feedback: resolve the logo completely BEFORE the vertical reveal. */
-.orb{animation:clearApproach var(--intro-length,10.8s) ease-out both;filter:none!important;background:none!important;box-shadow:none!important}
-.natas-flip{filter:none!important}
-.natas-flip .natas-coffee{filter:none!important;image-rendering:auto}
-.natas-flip .natas-creature{filter:none!important}
+.orb{animation:clearApproach var(--intro-length,10.8s) ease-out both;filter:none!important;}
+
+
+
 @keyframes clearApproach{
 0%{opacity:0;transform:translateY(72px) scale(.10);filter:blur(10px)}
 14%{opacity:.2;transform:translateY(60px) scale(.2)}
@@ -97,50 +77,45 @@ body.long{--intro-length:10.8s}
 40%{opacity:.85;transform:translateY(18px) scale(.75)}
 53%,100%{opacity:1;transform:translateY(0) scale(1)}
 }
-.natas-flip .natas-coffee{backface-visibility:hidden}
-.natas-flip .natas-creature{backface-visibility:hidden}
-@media(prefers-reduced-motion:reduce){.orb{animation:none;opacity:1;transform:none}}
+
+
+@media(prefers-reduced-motion:reduce){.orb{animation:none;}}
 /* Natas is now a freeform squid silhouette, never a green card or square. */
-.natas-flip .natas-creature{overflow:visible!important}
-.natas-flip .natas-creature .face{transform-box:fill-box;transform-origin:center}
-.natas-flip .natas-arm{transform-box:view-box}
-@media(prefers-reduced-motion:reduce){.natas-flip .natas-creature .face{opacity:1}}
+
+
+
+@media(prefers-reduced-motion:reduce){}
 /* Final title polish: stable 3D compositing, proper motion accessibility and focus. */
-.natas-flip{will-change:transform;perspective:700px}
-.natas-flip>img,.natas-flip>svg{-webkit-transform-style:preserve-3d;transform-style:preserve-3d}
+.natas-flip{will-change:transform;}
+.natas-flip>img,.natas-flip>svg{-webkit-transform-style:preserve-3d;}
 body.entering main{pointer-events:none}
-body.entering #game-preview{transition:opacity 1.25s ease .1s}
-@media(prefers-reduced-motion:reduce){.natas-flip .natas-arm,.natas-flip .tentacles{animation:none!important}.natas-flip .face{opacity:1!important}}
+
+@media(prefers-reduced-motion:reduce){}
 /* Actual CNIDARIA coffee/squid emblem on both sides, no green placeholder. */
-.natas-flip .natas-creature{filter:none!important;overflow:visible}
-.natas-flip .natas-arm{transform-box:fill-box;transform-origin:85% 22%;animation:logoScratch 1.1s ease-in-out calc(var(--intro-length,10.8s) * .91) 2 alternate both}
-@keyframes logoScratch{0%{transform:rotate(0)}45%{transform:rotate(-13deg) translate(2px,-4px)}100%{transform:rotate(4deg)}}
-@media(prefers-reduced-motion:reduce){.natas-flip .natas-arm{animation:none!important}}
+
+
+
+@media(prefers-reduced-motion:reduce){}
 /* Final flip repair: the approach completes, then the two-sided card rotates
    around its horizontal axis and HOLDS at 180 degrees. Safari-friendly faces. */
 .orb{perspective:900px;transform-style:preserve-3d}
-.natas-flip{perspective:none!important;transform-style:preserve-3d!important;-webkit-transform-style:preserve-3d!important;animation:holdThenFlip var(--intro-length,10.8s) linear both!important;transform-origin:50% 50%}
-.natas-flip>img,.natas-flip>svg{backface-visibility:hidden!important;-webkit-backface-visibility:hidden!important;transform-style:flat!important;-webkit-transform-style:flat!important}
-.natas-flip .natas-coffee{transform:rotateX(0deg) scaleX(-1)!important}
-.natas-flip .natas-creature{transform:rotateX(180deg)!important}
-@keyframes holdThenFlip{
-0%,65%{transform:rotateX(0deg)}
-72%{transform:rotateX(45deg)}
-79%{transform:rotateX(135deg)}
-86%,100%{transform:rotateX(180deg)}
-}
-@media(prefers-reduced-motion:reduce){.natas-flip{animation:none!important;transform:rotateX(180deg)!important}}
+.natas-flip{-webkit-transform-style:preserve-3d!important;}
+.natas-flip>img,.natas-flip>svg{-webkit-backface-visibility:hidden!important;-webkit-transform-style:flat!important}
+
+
+
+@media(prefers-reduced-motion:reduce){}
 /* Match the working in-game logoFlip: rotate ONE emblem, not two opposing faces. */
-.natas-flip{animation:none!important;transform:rotateX(0deg)!important;transition:transform .8s cubic-bezier(.2,.7,.2,1)!important;transform-style:preserve-3d!important;perspective:none!important}
+.natas-flip{transform:rotateX(0deg)!important;transition:transform .8s cubic-bezier(.2,.7,.2,1)!important;}
 .natas-flip.is-flipped{transform:rotateX(180deg)!important}
-.natas-flip .natas-coffee{transform:scaleX(-1)!important;backface-visibility:visible!important;-webkit-backface-visibility:visible!important;filter:none!important}
+.natas-flip .natas-coffee{-webkit-backface-visibility:visible!important;}
 @media(prefers-reduced-motion:reduce){.natas-flip{transition:none!important}}
 
 /* Abyss glow: light BEHIND the actual monochrome logo, not a bubble. */
-.orb{position:relative;isolation:isolate;overflow:visible}
+.orb{position:relative;isolation:isolate;}
 .orb::before{content:"";position:absolute;inset:-72%;z-index:-2;pointer-events:none;border-radius:50%;
 background:radial-gradient(circle,rgba(152,255,185,.31) 0%,rgba(45,255,123,.20) 17%,rgba(15,201,87,.09) 34%,transparent 65%);
-opacity:0;transform:scale(.45);animation:abyssHeartbeat var(--intro-length,10.8s) ease-out both}
+opacity:0;animation:abyssHeartbeat var(--intro-length,10.8s) ease-out both}
 .orb::after{content:"";position:absolute;inset:-22%;z-index:-1;pointer-events:none;border-radius:50%;
 background:radial-gradient(circle,rgba(33,255,105,.19),rgba(12,128,52,.04) 46%,transparent 72%);
 filter:blur(16px);opacity:0;animation:abyssAfterglow var(--intro-length,10.8s) ease-out both}
@@ -163,71 +138,70 @@ filter:blur(16px);opacity:0;animation:abyssAfterglow var(--intro-length,10.8s) e
 72%,100%{opacity:.68;transform:scale(1)}
 }
 @keyframes abyssAfterglow{0%,35%{opacity:0}60%{opacity:.5}72%,100%{opacity:.85}}
-@media(prefers-reduced-motion:reduce){.orb::before,.orb::after{animation:none;opacity:.5;transform:none}}
+@media(prefers-reduced-motion:reduce){.orb::before,.orb::after{animation:none;opacity:.5;}}
 
 /* START transition: green glyph curtain falls over title, then reveals the live game. */
 #rain{z-index:5;pointer-events:none;opacity:0}
 body.entering #rain{opacity:1!important;animation:matrixCurtain 2.6s linear both!important}
+body.entering #rain{z-index:5}
 body.entering #game-preview{z-index:4;opacity:1;transition:opacity .6s ease .45s}
 body.entering main{opacity:0;transition:opacity .35s ease .15s}
 @keyframes matrixCurtain{0%{opacity:0}13%{opacity:1}63%{opacity:1}100%{opacity:0}}
 @media(prefers-reduced-motion:reduce){body.entering #rain{animation:none!important;opacity:0!important}}
 /* Lightweight 2.5D character turn, no 3D dependency or additional downloads. */
-.natas-flip{position:relative}
-.natas-front{position:absolute;inset:0;width:100%;height:100%;opacity:0;pointer-events:none;transform:rotateX(180deg) rotateY(-72deg) scale(.94);transition:opacity .32s ease,transform .9s cubic-bezier(.16,.75,.22,1)}
+
+
 .natas-flip.is-facing .natas-coffee{opacity:0;transition:opacity .25s ease}
-.natas-flip.is-facing .natas-front{opacity:1;transform:rotateX(180deg) rotateY(0deg) scale(1)}
-.natas-front ellipse{transform-box:fill-box;transform-origin:center;animation:natasBlink 5s 2s infinite}
-@keyframes natasBlink{0%,94%,100%{transform:scaleY(1)}96%{transform:scaleY(.12)}}
-@media(prefers-reduced-motion:reduce){.natas-front{transition:none;animation:none}.natas-front ellipse{animation:none}}
+
+
+
+@media(prefers-reduced-motion:reduce){}
 /* Repair: legacy hidden-face rule prevented the new two-eye artwork from showing. */
-.natas-flip .natas-front{visibility:visible!important;backface-visibility:visible!important;-webkit-backface-visibility:visible!important;z-index:2;transform:rotateX(180deg) rotateY(-72deg) scale(.94)!important;opacity:0}
-.natas-flip.is-facing .natas-front{transform:rotateX(180deg) rotateY(0deg) scale(1)!important;opacity:1!important}
-.natas-flip.is-facing .natas-coffee{opacity:0!important}
-body.invitation-intro .orb{border:0}body.invitation-intro h1{letter-spacing:.08em}/* Two-sided original emblem: handle stays screen-right, and the flip finishes before Reveal appears. */.natas-flip .natas-back{transform:rotateX(180deg) scaleX(-1)!important;backface-visibility:hidden!important;-webkit-backface-visibility:hidden!important;opacity:1!important;pointer-events:none}.natas-flip .natas-coffee{transform:scaleX(-1)!important;backface-visibility:hidden!important;-webkit-backface-visibility:hidden!important}.natas-flip.is-flipped .natas-back{opacity:1!important}@media(prefers-reduced-motion:reduce){.natas-flip{transform:rotateX(180deg)!important}}/* Invitation reverse: NOT a second cup. Face the invitation after the somersault. */.natas-flip .natas-back{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:7px;transform:rotateX(180deg)!important;backface-visibility:hidden!important;-webkit-backface-visibility:hidden!important;color:#baffd1;filter:drop-shadow(0 0 14px #20ff8866);opacity:1!important}.natas-back .invite-glyph{font-size:70px;line-height:1}.natas-back .invite-glyph-caption{font:800 12px ui-monospace,monospace;letter-spacing:.18em}.natas-flip.is-facing .natas-coffee{opacity:1!important}body.invitation-intro .natas-flip.is-facing .natas-coffee{opacity:1!important}body.invitation-intro .natas-flip{transition:transform .8s cubic-bezier(.2,.7,.2,1)!important}body.invitation-intro #start{animation-delay:var(--intro-length,10.8s)!important}@media(prefers-reduced-motion:reduce){.natas-flip .natas-back{opacity:1!important}}/* Invitation pacing: hold the emblem, complete the turn, then invite the tap. */body.invitation-intro{--intro-length:10.8s}body.invitation-intro .orb{animation-duration:8.1s!important}body.invitation-intro .natas-flip{transition-duration:1.6s!important}body.invitation-intro h1,body.invitation-intro #start,body.invitation-intro #options{animation:reveal .85s ease-out 9.2s both!important}body.invitation-intro #start{box-shadow:0 0 30px #18f98133}body.invitation-intro .natas-back .invite-glyph{font-size:62px}@media(prefers-reduced-motion:reduce){body.invitation-intro h1,body.invitation-intro #start,body.invitation-intro #options{animation:none!important;opacity:1!important}}/* Approved brand reveal: original CNIDARIA emblem on both sides, never an envelope. */.natas-flip .natas-back{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;display:block;transform:rotateX(180deg) scaleX(-1)!important;backface-visibility:hidden!important;-webkit-backface-visibility:hidden!important;opacity:1!important;filter:none!important}.natas-flip .natas-coffee{backface-visibility:hidden!important;-webkit-backface-visibility:hidden!important}.natas-flip.is-flipped .natas-back{opacity:1!important}body.invitation-intro .natas-flip.is-facing .natas-coffee{opacity:1!important}body.invitation-intro .natas-flip .natas-back{filter:brightness(0) saturate(100%) invert(77%) sepia(78%) saturate(850%) hue-rotate(75deg) brightness(110%) contrast(103%) drop-shadow(0 0 12px #43ff82)!important}body.invitation-intro .invitation-kicker{display:block!important;opacity:0;animation:reveal .8s ease-out 8.8s forwards!important;color:#89ffb0;font-size:12px;letter-spacing:.24em;margin:18px auto 0}body.invitation-intro #start{animation-delay:9.7s!important}body.invitation-intro h1{animation-delay:8.7s!important}@media(prefers-reduced-motion:reduce){body.invitation-intro .invitation-kicker{animation:none!important;opacity:1!important}}/* Invitation cinematic: copy arrives in beats, clears, then the destination dissolves in. */body.invitation-intro .invitation-kicker{animation:none!important;opacity:0!important;transform:translateY(12px);transition:opacity .9s ease,transform .9s ease}body.invitation-intro .invitation-kicker.is-visible{opacity:1!important;transform:translateY(0)}body.invitation-intro .invitation-kicker.is-clearing{opacity:0!important;transform:translateY(-12px)}body.invitation-intro #start{animation:none!important;opacity:0;transform:translateY(12px);pointer-events:none;transition:opacity .9s ease,transform .9s ease}body.invitation-intro #start.is-visible{opacity:1;transform:translateY(0);pointer-events:auto}body.invitation-intro #start.is-clearing{opacity:0;transform:translateY(-12px);pointer-events:none}body.invitation-intro.entering main{opacity:0;transition:opacity 1.3s ease .15s}body.invitation-intro.entering #game-preview{opacity:1;transition:opacity 1.7s ease .4s}body.invitation-intro.entering #rain{animation:matrixCurtain 3.2s linear both!important}body.invitation-intro .invitation-kicker{font-size:clamp(14px,3.5vw,19px);font-weight:900;letter-spacing:.18em}body.invitation-intro #options{display:none}@media(prefers-reduced-motion:reduce){body.invitation-intro #start{opacity:1;transform:none;pointer-events:auto}body.invitation-intro .invitation-kicker{opacity:1!important;transform:none}}/* Invitation-only flip. Front is the original cup; back is the same
+
+
+
+body.invitation-intro h1{letter-spacing:.08em}/* Two-sided original emblem: handle stays screen-right, and the flip finishes before Reveal appears. */.natas-flip .natas-back{-webkit-backface-visibility:hidden!important;pointer-events:none}.natas-flip .natas-coffee{transform:scaleX(-1)!important;-webkit-backface-visibility:hidden!important}@media(prefers-reduced-motion:reduce){.natas-flip{transform:rotateX(180deg)!important}}/* Invitation reverse: NOT a second cup. Face the invitation after the somersault. */.natas-flip .natas-back{flex-direction:column;align-items:center;justify-content:center;gap:7px;-webkit-backface-visibility:hidden!important;color:#baffd1;}@media(prefers-reduced-motion:reduce){}/* Invitation pacing: hold the emblem, complete the turn, then invite the tap. */body.invitation-intro .orb{animation-duration:8.1s!important}body.invitation-intro h1,body.invitation-intro #start,body.invitation-intro #options{animation:reveal .85s ease-out 9.2s both!important}body.invitation-intro #start{box-shadow:0 0 30px #18f98133}@media(prefers-reduced-motion:reduce){body.invitation-intro h1,body.invitation-intro #start,body.invitation-intro #options{animation:none!important;}}/* Approved brand reveal: original CNIDARIA emblem on both sides, never an envelope. */.natas-flip .natas-back{position:absolute;height:100%;object-fit:contain;-webkit-backface-visibility:hidden!important;}.natas-flip .natas-coffee{-webkit-backface-visibility:hidden!important}body.invitation-intro .invitation-kicker{display:block!important;color:#89ffb0;margin:18px auto 0}body.invitation-intro h1{animation-delay:8.7s!important}@media(prefers-reduced-motion:reduce){}/* Invitation cinematic: copy arrives in beats, clears, then the destination dissolves in. */body.invitation-intro .invitation-kicker{font-size:clamp(14px,3.5vw,19px);font-weight:900;letter-spacing:.18em}@media(prefers-reduced-motion:reduce){}/* Invitation-only flip. Front is the original cup; back is the same
    approved emblem inverted in-plane to read as the jellyfish silhouette. */
-body.invitation-intro .orb{perspective:900px;-webkit-perspective:900px}
-body.invitation-intro .natas-flip{animation:none!important;transform:rotateX(0)!important;transition:transform 1.8s cubic-bezier(.24,.72,.22,1)!important;transform-style:preserve-3d!important;-webkit-transform-style:preserve-3d!important}
-body.invitation-intro .natas-flip.is-flipped{transform:rotateX(180deg)!important}
-body.invitation-intro .natas-flip .natas-coffee{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;transform:scaleX(-1) translateZ(2px)!important;backface-visibility:hidden!important;-webkit-backface-visibility:hidden!important;opacity:1!important}
-body.invitation-intro .natas-flip .natas-back{position:absolute;inset:0;width:100%;height:100%;display:block!important;transform:rotateX(180deg) translateZ(2px)!important;backface-visibility:hidden!important;-webkit-backface-visibility:hidden!important;opacity:1!important;filter:none!important}
-body.invitation-intro .natas-green-logo{display:block;width:100%;height:100%;object-fit:contain;transform:rotate(180deg) scaleX(-1)!important;filter:drop-shadow(0 0 10px #26ff7a)!important}
+body.invitation-intro .orb{-webkit-perspective:900px}
+body.invitation-intro .natas-flip{transition:transform 1.8s cubic-bezier(.24,.72,.22,1)!important;-webkit-transform-style:preserve-3d!important}
+body.invitation-intro .natas-flip .natas-coffee{height:100%;transform:scaleX(-1) translateZ(2px)!important;-webkit-backface-visibility:hidden!important;}
+body.invitation-intro .natas-flip .natas-back{height:100%;transform:rotateX(180deg) translateZ(2px)!important;-webkit-backface-visibility:hidden!important;}
+body.invitation-intro .natas-green-logo{display:block;width:100%;height:100%;object-fit:contain;filter:drop-shadow(0 0 10px #26ff7a)!important}
 body.invitation-intro #options{display:none!important}
-body.invitation-intro .invitation-kicker{animation:none!important;opacity:0!important;transform:translateY(8px);transition:opacity 1.1s ease,transform 1.1s ease}
+body.invitation-intro .invitation-kicker{animation:none!important;transform:translateY(8px);}
 body.invitation-intro .invitation-kicker.is-visible:not(.is-clearing){opacity:1!important;transform:translateY(0)}
 body.invitation-intro .invitation-kicker.is-clearing{opacity:0!important;transform:translateY(-8px)}
-body.invitation-intro #start{animation:none!important;opacity:0!important;transform:translateY(8px);pointer-events:none;transition:opacity 1.2s ease,transform 1.2s ease}
+body.invitation-intro #start{animation:none!important;transform:translateY(8px);pointer-events:none;}
 body.invitation-intro #start.is-visible:not(.is-clearing){opacity:1!important;transform:translateY(0);pointer-events:auto}
 body.invitation-intro #start.is-clearing{opacity:0!important;transform:translateY(-8px);pointer-events:none}
-body.invitation-intro.entering main{opacity:0!important;transition:opacity 1.6s ease!important}
-body.invitation-intro.entering #game-preview{opacity:1;transition:opacity 2s ease .65s!important}
-body.invitation-intro.entering #rain{animation:matrixCurtain 3.5s ease-in-out both!important}
-@media(prefers-reduced-motion:reduce){body.invitation-intro .natas-flip{transform:rotateX(180deg)!important;transition:none!important}body.invitation-intro .invitation-kicker{opacity:1!important;transform:none!important}body.invitation-intro #start{opacity:1!important;transform:none!important;pointer-events:auto}}
+
+
+
+@media(prefers-reduced-motion:reduce){body.invitation-intro .natas-flip{transition:none!important}body.invitation-intro .invitation-kicker{transform:none!important}body.invitation-intro #start{transform:none!important;pointer-events:auto}}
 /* Approved jellyfish orientation: appendage and small eye on VIEWER RIGHT. */
 body.invitation-intro .natas-green-logo{transform:rotate(180deg)!important}
-body.invitation-intro .jelly-eye{position:absolute;right:24%;top:34%;width:7px;height:10px;border-radius:50%;background:#05200e;box-shadow:0 0 0 1px #b6ffd1;transform:rotateX(180deg);pointer-events:none}
+
 body.invitation-intro .invitation-kicker{transition:opacity 1.35s ease,transform 1.35s ease!important}
 body.invitation-intro #start{transition:opacity 1.4s ease,transform 1.4s ease!important}
-body.invitation-intro.entering #rain{animation:matrixCurtain 4.1s ease-in-out both!important}
-body.invitation-intro.entering main{transition:opacity 1.8s ease!important}
-@media(prefers-reduced-motion:reduce){body.invitation-intro .jelly-eye{transform:rotateX(180deg)}}
-body.invitation-intro.entering #rain{display:block!important;animation:matrixCurtain 2.2s ease-in-out both!important}
+
+
+@media(prefers-reduced-motion:reduce){}
+body.invitation-intro.entering #rain{display:block!important;}
 body.invitation-intro.entering #transition{display:none!important}
-body.invitation-intro.entering main{opacity:1!important;transition:opacity .85s ease!important}
-body.invitation-intro.entering.preview-revealed main{opacity:0!important;pointer-events:none}
-body.invitation-intro.entering #game-preview{z-index:4;opacity:0!important;transition:opacity .85s ease!important}
-body.invitation-intro.entering.preview-revealed #game-preview{opacity:1!important}
-body.invitation-intro.entering #shade,body.invitation-intro.entering #scan{opacity:0}
-body.invitation-intro.entering #skip{display:none}
-@media(prefers-reduced-motion:reduce){#glyph-curtain{display:none!important}}
+
+body.invitation-intro.entering.preview-revealed main{opacity:0!important;}
+
+
+
+
+@media(prefers-reduced-motion:reduce){}
 /* Invitation handoff: preloaded page stays underneath a top-to-bottom Matrix wipe. */
-body.invitation-intro.entering #game-preview{z-index:3!important;opacity:1!important;transition:none!important}
-body.invitation-intro.entering main{position:relative;z-index:6!important;opacity:1!important;clip-path:inset(0 0 0 0);transition:none!important}
+body.invitation-intro.entering #game-preview{z-index:3!important;transition:none!important}
+body.invitation-intro.entering main{z-index:6!important;opacity:1!important;clip-path:inset(0 0 0 0);transition:none!important}
 body.invitation-intro.entering main::before{content:"";position:fixed;inset:0;z-index:-1;background:#010603}
 body.invitation-intro.entering #rain{z-index:7!important;opacity:1!important;animation:none!important;clip-path:inset(0 0 0 0)}
-body.invitation-intro.entering.preview-revealed main,
-body.invitation-intro.entering.preview-revealed #rain{animation:matrixTopDownReveal 1.3s cubic-bezier(.38,0,.65,1) forwards!important}
-@keyframes matrixTopDownReveal{0%{clip-path:inset(0 0 0 0)}100%{clip-path:inset(100% 0 0 0)}}
+
+
 /* Progressive enhancement: a feathered alpha edge replaces the hard clip line.
    The destination remains fully rendered underneath throughout the reveal. */
 @property --matrix-wipe{syntax:"<percentage>";inherits:false;initial-value:0%}
@@ -236,56 +210,50 @@ body.invitation-intro.entering.preview-revealed #rain{animation:matrixTopDownRev
  body.invitation-intro.entering.preview-revealed #rain{
   clip-path:none!important;
   -webkit-mask-image:linear-gradient(to bottom,transparent calc(var(--matrix-wipe) - 9%),rgba(0,0,0,.18) calc(var(--matrix-wipe) - 4%),rgba(0,0,0,.75) calc(var(--matrix-wipe) + 3%),black calc(var(--matrix-wipe) + 9%));
-  mask-image:linear-gradient(to bottom,transparent calc(var(--matrix-wipe) - 9%),rgba(0,0,0,.18) calc(var(--matrix-wipe) - 4%),rgba(0,0,0,.75) calc(var(--matrix-wipe) + 3%),black calc(var(--matrix-wipe) + 9%));
   animation:matrixFeatherReveal 1.3s cubic-bezier(.38,0,.65,1) forwards!important;
  }
  @keyframes matrixFeatherReveal{from{--matrix-wipe:-10%}to{--matrix-wipe:110%}}
 }
 
 @media(prefers-reduced-motion:reduce){body.invitation-intro.entering.preview-revealed main,body.invitation-intro.entering.preview-revealed #rain{animation:none!important}}
-/* Keep all four primary destinations reachable on small Safari screens. */html,body{height:auto;min-height:100%;overflow-x:hidden;overflow-y:auto}main{min-height:100dvh}#account-entry,#leaderboard-entry,#invitations-entry{padding:12px 10px;margin-top:8px;line-height:1.3}@media(max-height:760px){section{padding:14px 16px}.orb{width:76px;height:76px;margin:8px auto 12px}h1{font-size:clamp(30px,8vw,50px)}.foot{margin-top:10px}}
+/* Keep all four primary destinations reachable on small Safari screens. */html,body{height:auto;min-height:100%;overflow-x:hidden;}#account-entry,#leaderboard-entry,#invitations-entry{margin-top:8px;line-height:1.3}@media(max-height:760px){.orb{width:76px;height:76px;}h1{font-size:clamp(30px,8vw,50px)}.foot{margin-top:10px}}
 /* Mobile entry accessibility: the cinematic stays fixed, while the four real routes remain reachable. */
-main{height:100dvh;min-height:0;overflow-y:auto;overscroll-behavior:contain;align-items:safe center;-webkit-overflow-scrolling:touch;padding-top:max(24px,env(safe-area-inset-top));padding-bottom:max(24px,env(safe-area-inset-bottom))}
+main{height:100dvh;min-height:0;overflow-y:auto;overscroll-behavior:contain;align-items:safe center;-webkit-overflow-scrolling:touch;}
 main section{flex-shrink:0;margin:auto}
 @media(max-height:740px),(max-width:390px){main{align-items:flex-start}main section{padding:16px 12px 20px}main section>a,main section>button{padding:12px 10px;margin-top:9px;font-size:14px}main .orb{margin:8px auto 12px}}
 /* Simple cinematic home: one primary action, one social action, extras tucked away. */
-#account-entry{display:block;background:transparent!important;color:#a8fbc5!important;border:1px solid #3b8b61!important;box-shadow:none!important;font-size:15px!important;letter-spacing:.06em!important;padding:15px 12px!important;animation:reveal .55s ease-out 6.9s both!important}
-#options{border:0!important;background:transparent!important;color:#81bd99!important;font-size:12px!important;letter-spacing:.07em!important;padding:12px 6px!important;opacity:.85}
-#opts a{font-size:13px!important;letter-spacing:.02em!important;margin-top:8px!important;padding:12px!important;background:#09251b!important;color:#c5ffda!important;border-color:#4ba778!important;box-shadow:none!important}
-body.short #account-entry{animation-delay:0s!important}
-@media(prefers-reduced-motion:reduce){#account-entry{animation:none!important;opacity:1!important}}
+#account-entry{background:transparent!important;color:#a8fbc5!important;border:1px solid #3b8b61!important;box-shadow:none!important;font-size:15px!important;letter-spacing:.06em!important;padding:15px 12px!important;}
+#options{border:0!important;background:transparent!important;color:#81bd99!important;font-size:12px!important;letter-spacing:.07em!important;padding:12px 6px!important;}
+#opts a{font-size:13px!important;letter-spacing:.02em!important;padding:12px!important;box-shadow:none!important}
+
+@media(prefers-reduced-motion:reduce){}
 /* Keep the cinematic reveal synchronized: never show secondary actions before title and Start. */
 #account-entry{opacity:0!important;animation:reveal .55s ease-out 6.9s forwards!important}
-#options{opacity:0!important;animation:reveal .55s ease-out 6.9s forwards!important}
-body.short #account-entry,body.short #options{animation-delay:0s!important}
+
 @media(prefers-reduced-motion:reduce){#account-entry,#options{animation:none!important;opacity:1!important}}
 /* Ensure the primary action is visible once the title screen is shown. */
-body:not(.invitation-intro) #start{opacity:1!important;animation:reveal .5s ease-out 1.1s both!important;visibility:visible!important}
-body:not(.invitation-intro) #account-entry{animation:reveal .5s ease-out 1.3s both!important}
-body:not(.invitation-intro) #options{animation:reveal .5s ease-out 1.5s both!important}
-@media(prefers-reduced-motion:reduce){body:not(.invitation-intro) #start,body:not(.invitation-intro) #account-entry,body:not(.invitation-intro) #options{animation:none!important;opacity:1!important}}
-/* Align the heartbeat's light source with the visible cup, not the empty top of its animation box. */
-body:not(.invitation-intro) .orb::before{top:calc(-72% + 52px)}
-body:not(.invitation-intro) .orb::after{top:calc(-22% + 52px)}
+
+
+
+@media(prefers-reduced-motion:reduce){}
 /* Director fix: the finished somersault must reveal a jellyfish, not another cup.
    Center heartbeat on the emblem artwork, whose visible center sits below its SVG box center. */
-body:not(.invitation-intro) .orb{isolation:isolate}
-body:not(.invitation-intro) .orb::before,
-body:not(.invitation-intro) .orb::after{top:50%!important;left:50%!important;right:auto!important;bottom:auto!important;inset:auto!important;translate:-50% calc(-50% + 26px);width:320px;height:320px}
-body:not(.invitation-intro) .orb::after{width:210px;height:210px}
-body:not(.invitation-intro) .natas-flip .natas-coffee{backface-visibility:hidden!important;-webkit-backface-visibility:hidden!important}
-body:not(.invitation-intro) .natas-flip .natas-back{backface-visibility:hidden!important;-webkit-backface-visibility:hidden!important;transform:rotateX(180deg)!important;opacity:1!important}
+
+
+
+
+
 body:not(.invitation-intro) .natas-flip .natas-green-logo{width:100%;height:100%;object-fit:contain;transform:rotate(180deg)!important;filter:drop-shadow(0 0 9px #2dff8b66)}
-body:not(.invitation-intro) .natas-flip.is-facing .natas-coffee{opacity:0!important}
-body:not(.invitation-intro) .natas-flip.is-facing .natas-back{opacity:1!important}
+
+
 /* Single authoritative flip geometry: rotateX the whole emblem, then show its back.
    Previous patches mixed rotateY and rotateX and overrode the actual face. */
-body:not(.invitation-intro) .natas-flip{animation:none!important;transform-style:preserve-3d!important}
-body:not(.invitation-intro) .natas-flip .natas-coffee{backface-visibility:hidden!important;-webkit-backface-visibility:hidden!important}
-body:not(.invitation-intro) .natas-flip .natas-back{transform:rotateX(180deg)!important;backface-visibility:hidden!important;-webkit-backface-visibility:hidden!important;opacity:1!important}
-body:not(.invitation-intro) .natas-flip .natas-green-logo{transform:rotate(180deg)!important}
-body:not(.invitation-intro) .natas-flip.is-facing .natas-back{opacity:1!important}
-body:not(.invitation-intro) .orb::before,body:not(.invitation-intro) .orb::after{inset:50% auto auto 50%!important;top:50%!important;left:50%!important;translate:-50% -50%!important;transform-origin:center!important}
+
+
+body:not(.invitation-intro) .natas-flip .natas-back{transform:rotateX(180deg)!important;-webkit-backface-visibility:hidden!important;}
+
+
+body:not(.invitation-intro) .orb::before,body:not(.invitation-intro) .orb::after{inset:50% auto auto 50%!important;translate:-50% -50%!important;}
 body:not(.invitation-intro) .orb::before{width:300px!important;height:300px!important}
 body:not(.invitation-intro) .orb::after{width:210px!important;height:210px!important}
 /* ABYSS RELEASE GATE: no controls during the cinematic awakening.
@@ -295,30 +263,26 @@ body:not(.invitation-intro):not(.intro-complete) #account-entry,
 body:not(.invitation-intro):not(.intro-complete) #options{opacity:0!important;visibility:hidden!important;pointer-events:none!important;animation:none!important}
 body:not(.invitation-intro).intro-complete #start,
 body:not(.invitation-intro).intro-complete #account-entry,
-body:not(.invitation-intro).intro-complete #options{visibility:visible!important;pointer-events:auto!important;opacity:1!important;animation:reveal .65s ease-out both!important}
+body:not(.invitation-intro).intro-complete #options{pointer-events:auto!important;opacity:1!important;animation:reveal .65s ease-out both!important}
 body:not(.invitation-intro).intro-complete #account-entry{animation-delay:.15s!important}
 body:not(.invitation-intro).intro-complete #options{animation-delay:.3s!important}
 /* Shared center: heartbeat and mascot are siblings in the SAME grid cell.
    Avoid the old pseudo-element inset/translate offsets entirely. */
-body:not(.invitation-intro) .orb{position:relative!important;display:grid!important;place-items:center!important;isolation:isolate!important}
+
 body:not(.invitation-intro) .orb::before,body:not(.invitation-intro) .orb::after{content:none!important;display:none!important}
-body:not(.invitation-intro) .natas-heartbeat{grid-area:1/1;position:relative;z-index:0;width:100%;height:100%;border-radius:50%;pointer-events:none;transform-origin:center center;background:radial-gradient(circle,rgba(155,255,188,.48) 0%,rgba(48,255,118,.26) 26%,rgba(14,181,76,.10) 49%,transparent 72%);filter:blur(12px);animation:heartbeatCentered var(--intro-length,10.8s) ease-out both}
-body:not(.invitation-intro) .orb>.natas-flip{grid-area:1/1;z-index:1;position:relative;justify-self:center;align-self:center}
+body:not(.invitation-intro) .natas-heartbeat{position:relative;z-index:0;height:100%;border-radius:50%;pointer-events:none;background:radial-gradient(circle,rgba(155,255,188,.48) 0%,rgba(48,255,118,.26) 26%,rgba(14,181,76,.10) 49%,transparent 72%);filter:blur(12px);animation:heartbeatCentered var(--intro-length,10.8s) ease-out both}
+
 body.invitation-intro .natas-heartbeat{display:none}
 @keyframes heartbeatCentered{0%,8%{opacity:0;scale:.6}12%{opacity:.25;scale:1.7}16%{opacity:.04;scale:1.1}26%{opacity:.5;scale:2.0}31%{opacity:.1;scale:1.3}42%{opacity:.7;scale:2.3}47%{opacity:.15;scale:1.5}60%{opacity:.85;scale:2.6}66%{opacity:.25;scale:1.7}78%,100%{opacity:.65;scale:2.3}}
 /* Screenshot regression: center the entire emblem/glow stack on the same
    horizontal axis as CNIDARIA and the buttons, regardless of grid sizing. */
 body:not(.invitation-intro) main section>.orb{
-  position:relative!important;
   left:50%!important;
   margin-left:0!important;
   margin-right:0!important;
   translate:-50% 0!important;
-  width:142px!important;
   min-width:142px!important;
   max-width:142px!important;
-  grid-template-columns:142px!important;
-  grid-template-rows:150px!important;
   /* Reserve room below the complete jellyfish, including its tentacles. */
   margin-bottom:58px!important;
 }
