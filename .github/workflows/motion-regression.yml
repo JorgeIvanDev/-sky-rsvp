@@ -13,6 +13,8 @@ on:
       - 'tests/historical-labeled-motion-evidence.test.mjs'
       - 'tests/labeled-catch-examples.json'
       - 'cnidaria-motion-core.mjs'
+      - 'cnidaria-toss-analysis.mjs'
+      - 'tests/toss-engine-recovery.test.mjs'
       - 'cnidaria-motion-core.test.mjs'
       - 'cnidaria-freefall-continuity.test.mjs'
       - 'motion-impact-boundary.test.mjs'
@@ -40,6 +42,8 @@ on:
       - 'tests/historical-labeled-motion-evidence.test.mjs'
       - 'tests/labeled-catch-examples.json'
       - 'cnidaria-motion-core.mjs'
+      - 'cnidaria-toss-analysis.mjs'
+      - 'tests/toss-engine-recovery.test.mjs'
       - 'cnidaria-motion-core.test.mjs'
       - 'cnidaria-freefall-continuity.test.mjs'
       - 'motion-impact-boundary.test.mjs'
@@ -100,6 +104,9 @@ jobs:
       - name: Check synthetic rebound and closing-frame coverage
         if: ${{ !cancelled() }}
         run: node --test tests/motion-impact-coverage.test.mjs
+      - name: Recovered GoVid rotation, landing grade, 20 g gate and skill score
+        if: ${{ !cancelled() }}
+        run: node --test tests/toss-engine-recovery.test.mjs
       - name: Run motion regression checks
         if: ${{ !cancelled() }}
         run: node tests/motion-regression.js
