@@ -2,10 +2,30 @@
 
 **PLAY ONLINE. MEET OFFLINE.** The game is the doorway. The human network is the product.
 
+## 0. Session protocol (mandatory for every session, human or agent)
+
+**At the start**, read these canonical documents before touching code:
+
+1. [`docs/CNIDARIA-CONSTITUTION.md`](docs/CNIDARIA-CONSTITUTION.md): the founder's text.
+2. [`docs/FOUNDER_VISION.md`](docs/FOUNDER_VISION.md): founder decisions with provenance, kept separate from AI suggestions.
+3. [`docs/VERIFIED_FEATURES.md`](docs/VERIFIED_FEATURES.md): what actually works, with evidence levels.
+4. [`docs/KNOWN_REGRESSIONS.md`](docs/KNOWN_REGRESSIONS.md): what broke before and the tests that guard it.
+5. [`docs/RELEASE_GATES.md`](docs/RELEASE_GATES.md): what must pass before shipping, including the physical iPhone checklist.
+6. [`docs/ROADMAP.md`](docs/ROADMAP.md) and [`docs/PROJECT_HISTORY.md`](docs/PROJECT_HISTORY.md): where we are going and how we got here.
+
+**At the end**, update them:
+
+- New founder words → `FOUNDER_VISION.md`, tagged **F**. Your own ideas go in its "AI suggestions" table, never in the requirements.
+- Any status change → `VERIFIED_FEATURES.md`, with date and evidence level. Code existing is never evidence.
+- Any regression found or fixed → `KNOWN_REGRESSIONS.md`, with cause, evidence and guard test.
+- Notable history (merges, abandoned work, recovered code) → `PROJECT_HISTORY.md`.
+
+**Never sacrifice previously verified functionality to introduce new functionality.** If a change breaks a **Working** feature, stop: fix it or record it as a regression before continuing.
+
 ## 1. Order of authority
 
 1. **[`docs/CNIDARIA-CONSTITUTION.md`](docs/CNIDARIA-CONSTITUTION.md)**: the founder's vision. It overrides everything below, generic best practice, and any automation prompt.
-2. This file: how the constitution applies to this codebase.
+2. [`docs/FOUNDER_VISION.md`](docs/FOUNDER_VISION.md) and this file: founder decisions, and how they apply to this codebase.
 3. [`docs/WORK-OPERATING-SYSTEM.md`](docs/WORK-OPERATING-SYSTEM.md), [`docs/CNIDARIA_SOUL_AND_HANDOFF.md`](docs/CNIDARIA_SOUL_AND_HANDOFF.md), [`docs/NEXT-CHAT-HANDOFF.md`](docs/NEXT-CHAT-HANDOFF.md), [`docs/REPOSITORY-GUIDE.md`](docs/REPOSITORY-GUIDE.md).
 
 If a lower document conflicts with the constitution, follow the constitution and report the conflict.
@@ -50,7 +70,7 @@ If a lower document conflicts with the constitution, follow the constitution and
 
 ## 4. Open founder decisions (do not resolve unilaterally)
 
-These are conflicts between current code and the constitution, found 2026-11-24. They need the founder's direction before anyone changes them.
+These are conflicts between current code and the constitution, found 2026-11-24. They need the founder's direction before anyone changes them. They are also tracked in `docs/FOUNDER_VISION.md` (AI suggestions) and `docs/KNOWN_REGRESSIONS.md` (R11, R12).
 
 **Progress (2026-11-24, at the founder's direction):** the web game now shows a local **skill score** (`cnidaria-toss-analysis.mjs`): target zone, GoVid catch quality, up to one flip and clean free fall. Extra height never adds points, and nothing above 6.5 ft earns target credit. Pass/fail, the leaderboard payload and the server ranking are unchanged. Items 1–2 still need a reviewed Supabase migration before rankings can use skill.
 

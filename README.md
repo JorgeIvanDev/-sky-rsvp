@@ -10,6 +10,8 @@ CNIDARIA is an evolving browser-based experiment: play the original toss game, c
 
 **PLAY ONLINE. MEET OFFLINE.** The game is the doorway. The human network is the product.
 
+Every session also reads and updates the canonical documents ([`AGENTS.md` §0](AGENTS.md)): [founder vision](docs/FOUNDER_VISION.md), [verified features](docs/VERIFIED_FEATURES.md), [known regressions](docs/KNOWN_REGRESSIONS.md), [release gates](docs/RELEASE_GATES.md), [roadmap](docs/ROADMAP.md) and [project history](docs/PROJECT_HISTORY.md).
+
 Then **[read the next-chat rescue handoff](docs/NEXT-CHAT-HANDOFF.md)** before modifying the app. It documents the original CNIDARIA spirit and artwork, the beloved cinematic green opening, unresolved iPhone/Safari login/invitation/leaderboard issues, confirmed backend evidence, and a strict verification-first recovery plan. **A successful deploy is not proof the user flow works.**
 
 ## Try it
