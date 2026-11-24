@@ -9,13 +9,16 @@ const motion = html.slice(html.indexOf('function motion(e){'), html.indexOf('fun
 
 test('live collector rejects overflowed acceleration magnitude before trace mutation', () => {
   assert.match(motion, /const accelerationMagnitudeValid=Number\.isFinite\(m\);if\(!accelerationMagnitudeValid\)return;/);
-  assert.ok([1e308,1e308,1e308].every(Number.isFinite));
-  assert.equal(Number.isFinite(Math.hypot(1e308,1e308,1e308)), false);
+  // Finite axes can still produce an infinite magnitude. V8 scales hypot internally,
+  // so use values that overflow in every engine rather than relying on 1e308 triples.
+  const M = Number.MAX_VALUE;
+  assert.ok([M,M,M].every(Number.isFinite));
+  assert.equal(Number.isFinite(Math.hypot(M,M,M)), false);
   assert.equal(Number.isFinite(Math.hypot(0,0,9.81)), true);
 });
 
 test('live collector converts overflowed rotation magnitude to zero', () => {
   assert.match(motion, /const spin=Number\.isFinite\(rawSpin\)\?rawSpin:0;/);
-  assert.equal(Number.isFinite(Math.hypot(1e308,1e308,1e308)), false);
+  assert.equal(Number.isFinite(Math.hypot(Number.MAX_VALUE,Number.MAX_VALUE,Number.MAX_VALUE)), false);
   assert.equal(Math.hypot(0,0,180),180);
 });

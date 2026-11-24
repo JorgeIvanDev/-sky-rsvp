@@ -11,11 +11,13 @@ test('intro retains approved hexagon-free Natas logo', () => {
 });
 
 test('flip precedes face reveal on both intro lengths', () => {
-  const flip = title.match(/setTimeout\(\(\)=>mascot\.classList\.add\('is-flipped'\),short\?(\d+):(\d+)\)/);
-  const face = title.match(/setTimeout\(\(\)=>mascot\.classList\.add\('is-facing'\),short\?(\d+):(\d+)\)/);
+  const flip = title.match(/setTimeout\(\(\)=>mascot\.classList\.add\('is-flipped'\),next==='invitation-preview'\?(\d+):\(short\?(\d+):(\d+)\)\)/);
+  const face = title.match(/if\(next!=='invitation-preview'\)setTimeout\(\(\)=>mascot\.classList\.add\('is-facing'\),short\?(\d+):(\d+)\)/);
   assert.ok(flip && face, 'both timed steps must be present');
-  assert.ok(Number(flip[1]) < Number(face[1]));
-  assert.ok(Number(flip[2]) < Number(face[2]));
+  assert.ok(Number(flip[2]) < Number(face[1]), 'short intro flips before facing');
+  assert.ok(Number(flip[3]) < Number(face[2]), 'full intro flips before facing');
+  // Invitation previews reveal the invitation reverse after the flip, never a second cup face.
+  assert.ok(Number(flip[1]) > 0);
   assert.match(title, /\.natas-flip\.is-flipped\{transform:rotateX\(180deg\)!important\}/);
 });
 
