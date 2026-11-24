@@ -19,6 +19,7 @@ on:
       - 'motion-early-impact-anchor.test.mjs'
       - 'cnidaria-observation-timeout.test.mjs'
       - 'motion-trace-overflow.test.mjs'
+      - 'tests/motion-overflow-regression.test.cjs'
       - 'tests/motion-invalid-trace-regression.test.mjs'
       - 'tests/motion-observation-boundaries.test.mjs'
       - 'tests/motion-collector-integrity.test.mjs'
@@ -45,6 +46,7 @@ on:
       - 'motion-early-impact-anchor.test.mjs'
       - 'cnidaria-observation-timeout.test.mjs'
       - 'motion-trace-overflow.test.mjs'
+      - 'tests/motion-overflow-regression.test.cjs'
       - 'tests/motion-invalid-trace-regression.test.mjs'
       - 'tests/motion-observation-boundaries.test.mjs'
       - 'tests/motion-collector-integrity.test.mjs'
@@ -80,6 +82,9 @@ jobs:
       - name: Fail closed on truncated motion trace capacity
         if: ${{ !cancelled() }}
         run: node --test motion-trace-overflow.test.mjs
+      - name: Reject overflowed live acceleration and rotation magnitudes
+        if: ${{ !cancelled() }}
+        run: node --test tests/motion-overflow-regression.test.cjs
       - name: Reject corrupted motion trace attempts until reset
         if: ${{ !cancelled() }}
         run: node --test tests/motion-invalid-trace-regression.test.mjs
