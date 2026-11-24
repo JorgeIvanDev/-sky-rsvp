@@ -280,8 +280,8 @@ body:not(.invitation-intro) .natas-flip.is-facing .natas-coffee{opacity:0!import
 body:not(.invitation-intro) .natas-flip.is-facing .natas-back{opacity:1!important}
 /* Single authoritative flip geometry: rotateX the whole emblem, then show its back.
    Previous patches mixed rotateY and rotateX and overrode the actual face. */
-body:not(.invitation-intro) .natas-flip{animation:natasSomersault var(--intro-length,10.8s) cubic-bezier(.45,.05,.22,1) both!important;transform-style:preserve-3d!important}
-body:not(.invitation-intro) .natas-flip .natas-coffee{transform:none!important;backface-visibility:hidden!important;-webkit-backface-visibility:hidden!important}
+body:not(.invitation-intro) .natas-flip{animation:none!important;transform-style:preserve-3d!important}
+body:not(.invitation-intro) .natas-flip .natas-coffee{backface-visibility:hidden!important;-webkit-backface-visibility:hidden!important}
 body:not(.invitation-intro) .natas-flip .natas-back{transform:rotateX(180deg)!important;backface-visibility:hidden!important;-webkit-backface-visibility:hidden!important;opacity:1!important}
 body:not(.invitation-intro) .natas-flip .natas-green-logo{transform:rotate(180deg)!important}
 body:not(.invitation-intro) .natas-flip.is-facing .natas-back{opacity:1!important}
