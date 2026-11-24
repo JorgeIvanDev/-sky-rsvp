@@ -24,8 +24,11 @@ test('flip precedes face reveal on both intro lengths', () => {
 test('start transition keeps code rain above game and removes overlay after reveal', () => {
   assert.match(title, /body\.entering #rain\{z-index:5/);
   assert.match(title, /body\.entering #game-preview\{z-index:4/);
-  assert.match(title, /document\.getElementById\('rain'\)\.style\.display='none'/);
-  assert.match(title, /preview\.style\.pointerEvents='auto'/);
+  // The game is no longer promoted inside the title iframe (it trapped Safari OAuth, history
+  // and invitation links in a child frame, KNOWN_REGRESSIONS R3): after the curtain the
+  // top-level document navigates to the game. See tests/title-top-level-navigation.test.mjs.
+  assert.match(title, /location\.replace\(destination\)\s*\},next==='invitation-preview'\?3050:2700\)/);
+  assert.doesNotMatch(title, /preview\.style\.pointerEvents='auto'/);
 });
 
 test('skip and reduced motion have direct game navigation', () => {
