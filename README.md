@@ -25,7 +25,8 @@ Then **[read the next-chat rescue handoff](docs/NEXT-CHAT-HANDOFF.md)** before m
 
 ## Project map
 
-- **Motion:** `cnidaria-motion-core.mjs`, `cnidaria-motion-core.test.mjs` — sensor trace collection and conservative replay checks.
+- **Motion:** `cnidaria-motion-core.mjs`, `cnidaria-motion-core.test.mjs` — sensor trace collection and conservative replay checks, including the 20 g hard-impact gate.
+- **Toss grading:** `cnidaria-toss-analysis.mjs`, `tests/toss-engine-recovery.test.mjs` — rotation in flips, landing/catch quality and skill score, recovered from GoVid v0.9. Grades attempts; never decides or verifies a catch.
 - **Gauntlet:** `direct-challenge.html`, `direct-challenge.test.mjs`, `tests/direct-challenge-*.test.mjs` — invitations, response and test score submission.
 - **Events/RSVP:** `rsvp/`, `host-inbox.html`, `host-live.html` — invitations and host tools. Existing links and data must remain compatible.
 - **Hunt:** `hunt-*.mjs`, `hunt-mode.html` — checkpoints, local session preview and privacy-safe progress.

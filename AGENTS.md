@@ -29,6 +29,8 @@ If a lower document conflicts with the constitution, follow the constitution and
 - Scoring must be understandable and credible. Encourage **skill and controlled, safe movement**. Never add incentives, copy or visuals that reward reckless height or dangerous throws.
 - Keep safety copy visible and keep retries fast: the player should want another attempt.
 
+- Hard landings (≥ 20 g, `HARD_IMPACT_MS2`) fail closed in both engines. Grading lives in `cnidaria-toss-analysis.mjs`. It never decides or verifies a catch, and the verdict must never depend on it loading.
+
 **Evidence** (the open action primitive)
 - An action is: someone, a time, maybe a place, and evidence. Others may verify or challenge it, and value settles separately.
 - Label **self-reported sensor evidence** separately from **independently verified physical actions**, in data, APIs and UI. Today every toss is sensor-reported. Keep `handCatchVerified:false` and the "unverified" labels until real independent verification exists.
@@ -48,7 +50,9 @@ If a lower document conflicts with the constitution, follow the constitution and
 
 ## 4. Open founder decisions (do not resolve unilaterally)
 
-These are conflicts between current code and the constitution, found 2026-11-24. They need the founder's direction before anyone changes them:
+These are conflicts between current code and the constitution, found 2026-11-24. They need the founder's direction before anyone changes them.
+
+**Progress (2026-11-24, at the founder's direction):** the web game now shows a local **skill score** (`cnidaria-toss-analysis.mjs`): target zone, GoVid catch quality, up to one flip and clean free fall. Extra height never adds points, and nothing above 6.5 ft earns target credit. Pass/fail, the leaderboard payload and the server ranking are unchanged. Items 1–2 still need a reviewed Supabase migration before rankings can use skill.
 
 1. **Hall of Fame ranks by raw height.** `index.html` orders `cnidaria_leaderboard` by `best` (max `height_ft`), so higher throws always rank higher. This conflicts with "skill and controlled, safe movement rather than reckless height". The per-attempt target is already modest (`target()` = 3–5 ft).
 2. **Gauntlet winner is longest airtime.** `direct-challenge.html` compares `airtime_ms`. Same tension.
