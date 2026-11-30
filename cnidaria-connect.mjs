@@ -24,12 +24,15 @@ export function decodeDare(text){
  }catch{ return null; }
 }
 export function headToHead(myFeet, myCatch, dare){
- if(!dare || dare.feet === null) return myCatch ? {outcome: 'answered', line: 'YOU ANSWERED THE DARE · ' + myFeet.toFixed(1) + ' FT'} : {outcome: 'open', line: 'THE DARE IS STILL OPEN'};
- const name = (dare.from || 'YOUR FRIEND').toUpperCase();
- if(!myCatch) return {outcome: 'lose', line: name + '’S ' + dare.feet.toFixed(1) + ' FT STILL STANDS'};
- const mine = Math.round(myFeet * 10) / 10;
- if(mine > dare.feet) return {outcome: 'win', line: 'YOU ' + mine.toFixed(1) + ' FT · ' + name + ' ' + dare.feet.toFixed(1) + ' FT — YOU WIN THE DARE'};
- if(mine === dare.feet) return {outcome: 'tie', line: 'YOU ' + mine.toFixed(1) + ' FT · ' + name + ' ' + dare.feet.toFixed(1) + ' FT — A TIE'};
- return {outcome: 'lose', line: 'YOU ' + mine.toFixed(1) + ' FT · ' + name + ' ' + dare.feet.toFixed(1) + ' FT — ' + name + ' STILL LEADS'};
+ const mine = Math.round((Number(myFeet) || 0) * 10) / 10;
+ if(!dare || dare.feet === null) return myCatch
+  ? {outcome: 'answered', headline: 'DARE ANSWERED.', scoreline: 'YOU ' + mine.toFixed(1) + ' FT', line: 'YOU ANSWERED THE DARE · ' + mine.toFixed(1) + ' FT'}
+  : {outcome: 'open', headline: 'THE DARE IS STILL OPEN.', scoreline: 'NO CATCH THIS TIME', line: 'THE DARE IS STILL OPEN'};
+ const name = (dare.from || 'YOUR FRIEND').toUpperCase(), theirs = dare.feet.toFixed(1) + ' FT';
+ if(!myCatch) return {outcome: 'lose', headline: name + ' STILL LEADS.', scoreline: name + ' ' + theirs + ' · NO CATCH FOR YOU', line: name + '\u2019S ' + theirs + ' STILL STANDS'};
+ const score = 'YOU ' + mine.toFixed(1) + ' FT · ' + name + ' ' + theirs;
+ if(mine > dare.feet) return {outcome: 'win', headline: 'YOU WIN THE DARE.', scoreline: score, line: score + ' — YOU WIN THE DARE'};
+ if(mine === dare.feet) return {outcome: 'tie', headline: 'DEAD EVEN.', scoreline: score, line: score + ' — A TIE'};
+ return {outcome: 'lose', headline: 'SO CLOSE. ' + name + ' STILL LEADS.', scoreline: score, line: score + ' — ' + name + ' STILL LEADS'};
 }
 

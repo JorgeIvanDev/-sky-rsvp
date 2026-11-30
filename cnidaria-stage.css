@@ -131,3 +131,5 @@ html[data-sandbox="on"] #cnStage{padding-bottom:calc(46px + var(--cn-safe-bottom
 html[data-sandbox="on"].stage-on #result{padding-bottom:calc(50px + var(--cn-safe-bottom))}
 html[data-sandbox="on"] #cnSheet .cn-card{padding-bottom:calc(50px + var(--cn-safe-bottom))}
 #cnMoreBar #cnidaria-language{position:static!important;margin-left:auto}
+#cnSheet #connectionModeFold > summary{display:none}
+#cnSheet #connectionModeFold{border:0;padding:0;background:none}

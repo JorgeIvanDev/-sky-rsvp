@@ -10,6 +10,8 @@
 import {createExperience, TIMELINE, NATAS_STATUS} from './cnidaria-experience.mjs';
 import {createSoundscape} from './cnidaria-sound.mjs';
 import {encodeDare, decodeDare, headToHead} from './cnidaria-connect.mjs';
+import {readIntent, withEstimate, saveIntent} from './cnidaria-intent.mjs';
+import {normalizeGameResult} from './cnidaria-game-result.mjs';
 
 const root = document.documentElement;
 const route = root.getAttribute('data-route');
@@ -43,6 +45,9 @@ function boot(){
  window.cnidariaExperience = {xp, sound};
  const ctx = xp.context;
  ctx.dare = null; ctx.permissionPending = false; ctx.postedOutcome = null;
+ // A friend who opened a Gauntlet link and chose PLAY FIRST: keep the challenge through sign-in.
+ ctx.intent = new URLSearchParams(location.search).get('intent') === 'gauntlet' ? readIntent(localStorage) : null;
+ if(ctx.intent && ctx.intent.step !== 'play') ctx.intent = null;
 
  /* ---------- Build the stage ---------- */
  const stage = document.createElement('div');
@@ -146,7 +151,8 @@ function boot(){
    pose('host');
    const dare = ctx.dare;
    const context = $('cnContext');
-   if(dare){ context.hidden = false; context.textContent = dare.feet !== null ? '🎯 BEAT ' + (dare.from || 'YOUR FRIEND').toUpperCase() + ' · ' + dare.feet.toFixed(1) + ' FT' : '🎯 ' + (dare.from || 'A FRIEND').toUpperCase() + '’S DARE'; }
+   if(ctx.intent){ context.hidden = false; context.textContent = '⚔ YOUR FRIEND\u2019S GAUNTLET · PLAY FIRST'; }
+   else if(dare){ context.hidden = false; context.textContent = dare.feet !== null ? '🎯 BEAT ' + (dare.from || 'YOUR FRIEND').toUpperCase() + ' · ' + dare.feet.toFixed(1) + ' FT' : '🎯 ' + (dare.from || 'A FRIEND').toUpperCase() + '’S DARE'; }
    else context.hidden = true;
    host('Toss it low. Catch it soft. I’m watching.');
    button('TAP TO ARM', false);
@@ -233,14 +239,17 @@ function boot(){
   box = document.createElement('div');
   box.className = 'cn-result-actions';
   box.innerHTML = `
+   <button type="button" class="cn-primary" id="cnLockIn" hidden style="margin-bottom:10px">⚔ LOCK IN THIS SCORE</button>
    <button type="button" class="cn-secondary" id="cnChallenge">🎯 CHALLENGE A FRIEND</button>
    <button type="button" class="cn-secondary" id="cnMissFromResult" hidden>💚 SEND “I MISS YOU”</button>
    <button type="button" class="cn-secondary" id="cnName" hidden>🏆 PUT YOUR NAME ON THE HALL OF FAME</button>
    <div id="cnNameRow" hidden><div class="cn-name-row"><input id="cnNameInput" maxlength="24" minlength="2" autocomplete="nickname" placeholder="Name for the Hall of Fame" aria-label="Name for the Hall of Fame"><button type="button" class="cn-primary" id="cnNameSave" style="min-height:0;font-size:15px!important">SAVE</button></div></div>
    <p class="cn-note" id="cnBoardNote" hidden></p>
    <a class="cn-secondary" id="cnGauntletBack" hidden style="text-decoration:none">↩ RETURN TO GAUNTLET · REVIEW ESTIMATE</a>
+   <a class="cn-text" id="cnBackToChallenge" hidden>BACK TO THE CHALLENGE</a>
    <button type="button" class="cn-text" id="cnResultMore">MORE</button>`;
   box.prepend($('again'));
+  box.prepend(box.querySelector('#cnLockIn'));
   inner.append(box);
   $('again').addEventListener('click', () => { if($('again').textContent === 'TOSS AGAIN') xp.send('AGAIN'); });
   $('cnChallenge').addEventListener('click', () => { ctx.composeKind = 'dare'; xp.send('COMPOSE', 'dare'); });
@@ -249,6 +258,12 @@ function boot(){
   $('cnNameSave').addEventListener('click', saveName);
   $('cnNameInput').addEventListener('keydown', e => { if(e.key === 'Enter') saveName(); });
   $('cnResultMore').addEventListener('click', () => xp.send('MORE'));
+  $('cnLockIn').addEventListener('click', () => {
+   const outcome = engine().outcome, next = withEstimate(ctx.intent, normalizeGameResult(outcome), outcome?.feet);
+   if(!next) return;
+   saveIntent(localStorage, next);
+   location.href = './direct-challenge.html?challenge=' + encodeURIComponent(ctx.intent.token) + '&resume=1';
+  });
   return box;
  }
  function fillActions(outcome){
@@ -263,10 +278,22 @@ function boot(){
   const h2h = document.querySelector('.cn-h2h');
   if(ctx.dare){
    const r = headToHead(feet, caught, ctx.dare);
-   h2h.hidden = false; h2h.textContent = r.line;
+   h2h.hidden = false; h2h.textContent = r.scoreline;
+   // In a dare the headline tells the dare's outcome; the solo target stays in the reason line.
+   $('verdict').textContent = r.headline;
+   $('result').classList.toggle('pass', r.outcome === 'win' || r.outcome === 'tie' || r.outcome === 'answered');
+   $('result').classList.toggle('fail', !(r.outcome === 'win' || r.outcome === 'tie' || r.outcome === 'answered'));
    $('cnChallenge').textContent = ctx.dare.from ? '🎯 REMATCH ' + ctx.dare.from.toUpperCase() : '🎯 DARE THEM BACK';
    $('cnMissFromResult').hidden = false;
   }else{ h2h.hidden = true; $('cnChallenge').textContent = '🎯 CHALLENGE A FRIEND'; $('cnMissFromResult').hidden = true; }
+  if(ctx.intent){
+   const eligible = !!normalizeGameResult(outcome)?.eligibleForBetaReview;
+   $('cnLockIn').hidden = !eligible;
+   $('cnChallenge').hidden = true; $('cnName').hidden = true; $('cnMissFromResult').hidden = true;
+   if(!eligible){ note.hidden = false; note.textContent = 'A catch-like landing with a settled hold is needed to lock in a Gauntlet score. Toss again.'; }
+   const toChallenge = $('cnBackToChallenge'); toChallenge.hidden = false;
+   toChallenge.href = './direct-challenge.html?challenge=' + encodeURIComponent(ctx.intent.token);
+  }else{ $('cnLockIn').hidden = true; $('cnChallenge').hidden = false; }
   const back = $('gauntlet-return-link');
   $('cnGauntletBack').hidden = !back;
   if(back) $('cnGauntletBack').href = back.getAttribute('href');
