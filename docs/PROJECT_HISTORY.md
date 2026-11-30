@@ -43,6 +43,7 @@ of the hourly build pipeline or a chat assistant; founder statements are tagged 
 ## Branches and pull requests
 
 - **PR #1** `repair/safari-top-level-navigation` (opened 2026-11-18, open, unmerged). It moves the game to the top-level page after the cinematic. Its test file never parsed (an unescaped parenthesis). Ported with a test fix in `31e2d78`; PR #1 can be closed once this branch merges.
+- **PR #2** `claude/cnidaria-vision-constitution-2ub5gx` (opened 2026-11-30, open, awaiting founder approval): the 2026-11-24 stabilization (constitution, test repair, engine recovery, title fixes, canonical docs). Companion documentation PRs: GoVid #1 and cnidaria-oneqr #1. Branches were pushed on 2026-11-30, after GitHub write access was granted; the earlier 403s came from missing GitHub App write access, not from the code.
 - **GoVid `dev`** is identical to `main`. **Cnidiria-BE `pg-setup`** is a 2022 Postgres experiment for the unrelated job board.
 
 ## Handoff and audit documents
