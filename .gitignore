@@ -10,3 +10,7 @@ dist/
 .cache/
 .idea/
 .vscode/
+
+# Vercel preview build output (scripts/preview/build.mjs)
+vercel-preview/
+.vercel/

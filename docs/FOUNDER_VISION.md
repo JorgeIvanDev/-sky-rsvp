@@ -59,6 +59,11 @@ independently verified physical actions.
 | FV-13 | Natas becomes a living, playful host, not a generic customer-service chatbot. | F | — |
 | FV-14 | Multilingual, including English and Spanish. | F·H (`CNIDARIA_SOUL_AND_HANDOFF.md`) | `cnidaria-i18n.test.mjs`, `natas-localization.test.mjs` |
 | FV-15 | Mobile-first, Apple-simple navigation; normal actions never buried under nested screens. | F·H | `tests/title-mobile-entry.test.mjs` |
+| FV-16 | **Nickname later.** No personal information is required before playing. A name is asked only to put a score on the Hall of Fame. | F (2026-11-30) | `tests/mobile-retry.test.mjs`, `tests/stage-experience.test.mjs` |
+| FV-17 | **TOSS AGAIN** returns to a ready state that needs a deliberate activation; the engine never re-arms itself. | F (2026-11-30) | `tests/mobile-retry.test.mjs`, `tests/experience-state-machine.test.mjs` |
+| FV-18 | **Friends play before signing in.** Authentication preserves their score, the challenge and their original intent. | F (2026-11-30) | `tests/journey-intent.test.mjs`, `scripts/browser/journey-gauntlet-play-first.cjs` |
+| FV-19 | **"I miss you" is an independent social action** and never requires gameplay. | F (2026-11-30) | `tests/stage-experience.test.mjs`, `scripts/browser/journey-connect.cjs` |
+| FV-20 | **Four moments: Arrive, Play, Result, Connect**, choreographed as one living organism. One canonical state machine; every event has a beginning, duration and conclusion; nothing appears prematurely, overlaps important information or competes for attention; no duplicate transitions, conflicting animations, stale states or interrupted journeys. Returning players can skip the cinematic; direct links bypass unnecessary intros; all modes share one motion evaluation and scoring; Natas complements rather than obstructs; developer diagnostics stay separate; existing features are preserved without cluttering play; prepare for the original sonic identity; previews are isolated, ad-free and never write production data. | F (2026-11-30) | `cnidaria-experience.mjs`, `tests/experience-state-machine.test.mjs`, `tests/stage-experience.test.mjs` |
 
 ## Recorded creative direction, for later implementation (F, 2026-11-24)
 
@@ -74,6 +79,8 @@ Do not implement these during stabilization. Do not lose them.
   - verified meetings
 - **Sound and visual effects form one coherent emotional experience**: they are composed together, not added as separate layers.
 
+Status (2026-11-30): the Natas vocabulary now appears only in the stage's in-between beats (arming, flight, landing review, sent). The sonic identity has its architecture (`cnidaria-sound.mjs`: one named cue per moment, silent and off by default, unlocked by a tap) but no sounds; the founder's original compositions plug into those cues.
+
 ## AI suggestions awaiting a founder decision
 
 These came from AI sessions. They may be in the code, but they are not founder-approved.
@@ -87,3 +94,7 @@ These came from AI sessions. They may be in the code, but they are not founder-a
 | Wallet-first architecture (`wallet-first-security.md`) | AI, 2026-11-03 | **Superseded** by the game-first direction in the constitution |
 | GoVid score `30·height + 12·spin + 8·quality − 6·drift` | GoVid v0.9 (2025) | **Superseded**: rewards height without limit, against FV-08 |
 | Event invitations unlock only after one toss attempt ("PLAY ONCE TO REVEAL & RSVP") | Build pipeline, 2026-11-03 | In production; consistent with FV-11 ("participation is required"), not explicitly re-approved |
+| Dare head-to-head compares estimated height with a catch-like landing (the existing Gauntlet rule), with headlines YOU WIN THE DARE / DEAD EVEN / … STILL LEADS | AI, 2026-11-30 | In the stage; follows the existing rule rather than inventing one. Founder may prefer skill-based comparison (see R12) |
+| Natas host lines ("Toss it low. Catch it soft. I'm watching.", "ACCESS DENIED, LOSER. No motion, no magic…") and result beat timings (count-up 650 ms, verdict 700, reason 1000, detail 1300, actions 1650) | AI, 2026-11-30 | In the stage; copy and timings live in `cnidaria-stage.mjs` and `TIMELINE` |
+| A saved friend toss stays valid for 2 hours (challenge intent 24 hours) | AI, 2026-11-30 | `cnidaria-intent.mjs`; covers slow sign-ins without resurrecting old tosses |
+| Gauntlet "Caught safely" stays unchecked after a saved toss is prefilled (existing honesty rule) | Existing rule, kept | Under the existing Gauntlet scoring an unchecked catch counts as 0; the player decides. Founder may want to revisit |

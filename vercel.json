@@ -1,0 +1,24 @@
+{
+  "$schema": "https://openapi.vercel.sh/vercel.json",
+  "framework": null,
+  "installCommand": "echo 'CNIDARIA preview: no dependencies to install'",
+  "buildCommand": "node scripts/preview/build.mjs vercel-preview",
+  "outputDirectory": "vercel-preview",
+  "cleanUrls": false,
+  "trailingSlash": false,
+  "git": {
+    "deploymentEnabled": {
+      "main": false
+    }
+  },
+  "headers": [
+    {
+      "source": "/(.*)",
+      "headers": [
+        { "key": "X-Robots-Tag", "value": "noindex, nofollow" },
+        { "key": "Referrer-Policy", "value": "no-referrer" },
+        { "key": "X-CNIDARIA-Preview", "value": "sandboxed; production writes are answered locally" }
+      ]
+    }
+  ]
+}

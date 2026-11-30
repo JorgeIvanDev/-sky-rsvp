@@ -38,6 +38,24 @@ checklist in [`RELEASE_GATES.md`](RELEASE_GATES.md).
 | Title CSS consolidation (36.5 → 19.6 KB) | **Working** | B: 0 computed-style differences (15 states × 4 viewports × 2 motion), 11 seeked frames pixel-identical | — |
 | Three.js title inside the game (`index.html?intro=1`) | **Abandoned** (dormant) | D | — |
 
+### Four-moment experience (branch `claude/cnidaria-four-moments`, verified 2026-11-30)
+
+| Feature | Status | Evidence | Not yet verified |
+| --- | --- | --- | --- |
+| One continuous journey: cinematic → START → curtain → stage → toss → result → dare → TOSS AGAIN | **Working** (simulated) | B: `journey-full.cjs` video and 16 frames; state history in canonical order; 0 page errors | iPhone Safari timing, haptics of the transition |
+| Play on one screen: TAP TO ARM asks permission and arms in one tap; ready, arming, armed, flight and landing each have their own copy, button and Natas pose | **Working** (simulated) | B: `journey-play-result.cjs` frames; state machine history | The real iOS permission prompt inside the tap |
+| Result beats (height counts up, verdict, reason, detail, actions); actions inert until revealed; Natas in the corner and hidden while scrolling | **Working** | B: frames at each beat; overlap check found no Natas/text intersections | Small iPhones (SE) |
+| TOSS AGAIN returns to ready and waits for a deliberate tap | **Working** | B + C | — |
+| Name later: Hall of Fame name asked only after a catch-like toss | **Working** (sandbox) | B: name saved, confirmation shown, the POST answered by the sandbox | A real post from the live site |
+| Toss dares: send, open straight into the dare, play without account, head-to-head headline, REMATCH | **Working** (simulated) | B: `journey-connect.cjs` A→B | Real share sheet and Messages link previews |
+| "I miss you" without gameplay: from MORE, title Options, dares, results and `#compose=miss`; incoming card replies without playing | **Working** | B: recipient replied "I miss you too, Mom!" with no toss | Native share sheet |
+| Gauntlet play-first: PLAY FIRST signed out → stage → LOCK IN → sign-in → ACCEPT & REVIEW → prefilled form → explicit submit | **Working** (mocked backend) | B: `journey-gauntlet-play-first.cjs` on a production-identical origin with every backend call mocked; submit body carried the saved 1050 ms | Real Google sign-in on Safari and the real RPCs |
+| Returning players get the short intro across visits | **Working** | B: menu at 5.8 s on the second visit | — |
+| MORE library behind the stage; diagnostics need `?debug=1` | **Working** | B: MORE frame; C: CSS/debug guards | — |
+| Preview sandbox: backend writes answered locally off production | **Working** | B: sandbox log showed the blocked POST; C: `tests/sound-and-sandbox.test.mjs` | — |
+| Vercel preview deployments (`vercel.json`, `scripts/preview/build.mjs`) | **Untested** on Vercel itself (configuration verified, no deployment yet) | B: Vercel CLI 65.9.0 offline build of `aea65b2` with empty dashboard settings succeeded: 62 static files, no functions, sandbox first on all 11 pages, sign-in endpoint in 0 files; adversarial run on a `*.vercel.app` hostname: only leaderboard reads reached Supabase. C: `tests/preview-deploy.test.mjs` | A real Vercel preview URL; opening it on an iPhone |
+| Sonic identity cues | **Planned** (architecture ready, silent) | C | Original sounds |
+
 ### Toss engine (one engine: `index.html` `motion()`; Gauntlet inline and full page load the same page)
 
 | Feature | Status | Evidence | Not yet verified |
