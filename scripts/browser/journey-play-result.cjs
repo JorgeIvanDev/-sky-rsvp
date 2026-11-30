@@ -1,0 +1,30 @@
+// Journey: open game → TAP TO ARM → toss → result beats → TOSS AGAIN → dare sheet → MORE. Records video + frames.
+const {chromium,devices}=require('playwright');
+const [base,out]=process.argv.slice(2);
+(async()=>{
+ const b=await chromium.launch();
+ const c=await b.newContext({...devices['iPhone 13'],deviceScaleFactor:2,recordVideo:{dir:out,size:{width:390,height:664}}});
+ await c.addInitScript(()=>{if(window.DeviceMotionEvent)DeviceMotionEvent.requestPermission=async()=>'granted'});
+ const p=await c.newPage();const errors=[];p.on('pageerror',e=>errors.push(String(e)));p.on('console',m=>{if(m.type()==='error')errors.push(m.text())});
+ const log=[];const snap=async name=>{await p.screenshot({path:`${out}/${name}.png`});const s=await p.evaluate(()=>({state:window.cnidariaExperience?.xp.state,button:document.getElementById('cnArm')?.textContent,host:document.getElementById('cnHost')?.textContent,height:document.getElementById('cnHeight')?.textContent}));log.push({name,...s})};
+ const overlap=async()=>p.evaluate(()=>{const n=document.querySelector('body>.logo');if(!n)return 'no natas';const r=n.querySelector('.logo-tank').getBoundingClientRect();const hits=[];for(const el of document.querySelectorAll('#result h2,#result p,#result .number,#result button,#cnStage .cn-host,#cnStage .cn-height,#cnStage .cn-kicker,#cnStage button')){const q=el.getBoundingClientRect();if(!q.width||getComputedStyle(el).opacity==='0'||el.closest('[hidden]'))continue;if(r.left<q.right&&r.right>q.left&&r.top<q.bottom&&r.bottom>q.top)hits.push((el.id||el.className||el.tagName).toString().slice(0,30))}return {natas:[Math.round(r.left),Math.round(r.top),Math.round(r.width)],hits}});
+ await p.goto(base+'/index.html?play=1');await p.waitForTimeout(900);
+ log.push({globals:await p.evaluate(()=>({stageOn:document.documentElement.classList.contains('stage-on'),sensorVisible:typeof sensor!=='undefined'}))});
+ await snap('01-ready');log.push({overlapReady:await overlap()});
+ await p.click('#cnArm');await p.waitForTimeout(200);await snap('02-arming');
+ await p.waitForFunction(()=>window.cnidariaExperience.xp.state==='play.armed',null,{timeout:5000});await snap('03-armed');
+ const toss=await p.evaluate(async()=>{const sleep=ms=>new Promise(r=>setTimeout(r,ms));const send=(m,s)=>window.dispatchEvent(new DeviceMotionEvent('devicemotion',{accelerationIncludingGravity:{x:m,y:0,z:0},rotationRate:{alpha:s,beta:0,gamma:0},interval:16}));
+  const f=[];for(let i=0;i<6;i++)f.push([9.8,0]);for(const v of [14,22,19])f.push([v,0]);const air=Math.sqrt(8*4.4/3.28084/9.80665)*1000;for(let t=0;t<air;t+=16.7)f.push([0.5,360]);for(const v of [8,24,45,62,48,30,18,12.5,11])f.push([v,72]);for(let t=0;t<450;t+=16.7)f.push([9.8,4]);
+  const t0=performance.now();const states=[];for(let i=0;i<f.length;i++){while(performance.now()<t0+i*16.7)await sleep(1);send(...f[i]);const s=window.cnidariaExperience.xp.state;if(states.at(-1)!==s)states.push(s)}return states});
+ log.push({tossStates:toss});
+ await p.waitForTimeout(120);await snap('04-result-beat0');await p.waitForTimeout(700);await snap('05-result-beat1');
+ await p.waitForFunction(()=>window.cnidariaExperience.xp.state==='result.ready',null,{timeout:4000});await snap('06-result-ready');log.push({overlapResult:await overlap()});
+ await p.click('#cnName');await p.fill('#cnNameInput','PreviewTester');await p.click('#cnNameSave');await p.waitForTimeout(600);await snap('07-named');
+ await p.click('#cnChallenge');await p.waitForTimeout(450);await snap('08-dare-sheet');
+ await p.click('#cnSheetBack');await p.waitForTimeout(450);
+ await p.click('#again');await p.waitForTimeout(500);await snap('09-toss-again-ready');
+ await p.click('#cnMore');await p.waitForTimeout(500);await snap('10-more');
+ await p.click('#cnBack');await p.waitForTimeout(500);await snap('11-back');
+ log.push({history:await p.evaluate(()=>window.cnidariaExperience.xp.history.map(h=>h.event+'→'+h.to).join(' | ')),sandbox:await p.evaluate(()=>window.CNIDARIA_SANDBOX_LOG?.map(x=>x.method+' '+x.path)),errors});
+ console.log(JSON.stringify(log,null,1));await c.close();await b.close();
+})().catch(e=>{console.error(e);process.exit(1)});
