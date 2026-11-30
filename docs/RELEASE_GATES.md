@@ -39,6 +39,7 @@ node tests/motion-regression.js && node tests/engine-sanity.js
 
 - [ ] Exact-SHA GitHub Actions results checked, including failures; Pages deployment succeeded for that SHA.
 - [ ] Live `title.html`, `index.html?play=1` and `direct-challenge.html` serve the new revision.
+- [ ] Previews (Vercel project `cnidaria-preview`): the PREVIEW · NOTHING IS SAVED badge shows, `/preview.json` names the expected commit, and `main` is never deployed there (dashboard build command plus Ignored Build Step, see `scripts/preview/README.md`). GitHub Pages stays the live application.
 
 ## G5 — Physical iPhone Safari checklist (cannot be done in the cloud)
 

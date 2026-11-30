@@ -53,6 +53,7 @@ checklist in [`RELEASE_GATES.md`](RELEASE_GATES.md).
 | Returning players get the short intro across visits | **Working** | B: menu at 5.8 s on the second visit | — |
 | MORE library behind the stage; diagnostics need `?debug=1` | **Working** | B: MORE frame; C: CSS/debug guards | — |
 | Preview sandbox: backend writes answered locally off production | **Working** | B: sandbox log showed the blocked POST; C: `tests/sound-and-sandbox.test.mjs` | — |
+| Vercel preview deployments (`vercel.json`, `scripts/preview/build.mjs`) | **Untested** on Vercel itself (configuration verified, no deployment yet) | B: Vercel CLI 65.9.0 offline build of `aea65b2` with empty dashboard settings succeeded: 62 static files, no functions, sandbox first on all 11 pages, sign-in endpoint in 0 files; adversarial run on a `*.vercel.app` hostname: only leaderboard reads reached Supabase. C: `tests/preview-deploy.test.mjs` | A real Vercel preview URL; opening it on an iPhone |
 | Sonic identity cues | **Planned** (architecture ready, silent) | C | Original sounds |
 
 ### Toss engine (one engine: `index.html` `motion()`; Gauntlet inline and full page load the same page)

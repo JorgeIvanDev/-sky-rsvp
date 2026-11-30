@@ -7,7 +7,7 @@ release-gate failures. Tags: **F** founder, **F·H** founder via handoff, **AI**
 ## Now: feel the four moments on a real iPhone
 
 0. Try the isolated preview of `claude/cnidaria-four-moments` on an iPhone; approve or redirect the choreography (copy, timings, Natas poses). **F**
-   - **Blocked (2026-11-30):** hosting the preview needs a static host the founder controls. The Vercel token request was declined. Options: add a Vercel or Netlify token to the CNIDARIA environment and run `scripts/preview/build.mjs` + `deploy-vercel.mjs`, or import the repository in Vercel once (static, no build) so every branch gets an ad-free preview URL. Previews always run sandboxed: no production writes.
+   - **2026-11-30:** the founder connected Vercel to GitHub (project `cnidaria-preview`; the token request stays declined). PR #3 carries `vercel.json`, so each push to the branch builds a sandboxed, ad-free preview. Dashboard settings that keep `main` and branches without the sandbox build from deploying: `scripts/preview/README.md`. Previews always run sandboxed: no production writes.
 
 ## Then: stabilize and prove the loop on a real iPhone
 
