@@ -26,6 +26,7 @@ node tests/motion-regression.js && node tests/engine-sanity.js
 - [ ] `start-handoff.cjs`: START and REVEAL land on top-level pages.
 - [ ] `toss-smoke.cjs`: cushioned synthetic toss credited and graded; couch-strength landing fails with "Hard impact".
 - [ ] Any `title.html` CSS edit: `css-equivalence/css-verify.cjs` shows 0 unintended differences.
+- [ ] `journey-full.cjs`, `journey-play-result.cjs`, `journey-connect.cjs`, `journey-gauntlet-play-first.cjs`: state history in canonical order, no Natas/text overlap, 0 page errors, no production writes.
 
 ## G3 — Data safety
 
@@ -58,6 +59,13 @@ Record device model, iOS version, date, and a screenshot or trace export for eac
 - [ ] Height vs a tape measure or video, on three tosses.
 - [ ] Export the trace after each labeled toss; add it to `tests/labeled-catch-examples.json` with the user's label.
 - [ ] Backgrounding Safari mid-toss invalidates the attempt.
+
+**Four moments**
+- [ ] TAP TO ARM shows Safari's motion prompt and arms in the same tap; Deny shows the in-stage message; TRY AGAIN works after allowing in Settings.
+- [ ] Result beats feel deliberate, not slow; Natas never covers text; TOSS AGAIN waits for a tap.
+- [ ] A dare sent through Messages opens straight into the dare on a second phone; head-to-head headline is right.
+- [ ] "I miss you" from the title Options and from MORE, sent and answered without playing.
+- [ ] Gauntlet play-first: open a real challenge link signed out, PLAY FIRST, LOCK IN, real Google sign-in returns with the saved toss, ACCEPT & REVIEW, submit.
 
 **Accounts and social loop (two phones, two Google accounts)**
 - [ ] Google sign-in returns to the page on Safari, session persists, sign-out works; no new identity created by accident.

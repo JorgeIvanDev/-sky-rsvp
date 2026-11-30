@@ -4,7 +4,11 @@ Order follows the founder's priority (FOUNDER_VISION): **the game and the comple
 human-to-human loop first.** Nothing in a later stage starts while an earlier stage has open
 release-gate failures. Tags: **F** founder, **F·H** founder via handoff, **AI** proposal.
 
-## Now: stabilize and prove the loop on a real iPhone
+## Now: feel the four moments on a real iPhone
+
+0. Try the isolated preview of `claude/cnidaria-four-moments` on an iPhone; approve or redirect the choreography (copy, timings, Natas poses). **F**
+
+## Then: stabilize and prove the loop on a real iPhone
 
 1. Run the physical iPhone Safari checklist in `RELEASE_GATES.md`; record level-A evidence in `VERIFIED_FEATURES.md`. **F**
 2. Two accounts, two phones: create → share → open signed out → sign in → accept → both toss → compare → rematch. **F**
