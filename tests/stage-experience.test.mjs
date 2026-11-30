@@ -74,3 +74,12 @@ test('I miss you stays independent: reachable from MORE, incoming dares and resu
  assert.match(stage, /SEND “I MISS YOU” INSTEAD/);
  assert.match(stage, /route === 'compose'/);
 });
+
+test('Arrive: returning players get the short intro across visits; I miss you is one tap from Options',()=>{
+ const title = read('title.html');
+ assert.match(title, /returning=sessionStorage\.getItem\('cnidaria-intro-seen'\)==='1'\|\|localStorage\.getItem\('cnidaria-intro-seen'\)==='1'/);
+ assert.match(title, /const markSeen=\(\)=>\{try\{sessionStorage\.setItem\('cnidaria-intro-seen','1'\)\}catch\(e\)\{\}try\{localStorage\.setItem\('cnidaria-intro-seen','1'\)\}catch\(e\)\{\}/);
+ assert.doesNotMatch(title, /const markSeen=\(\)=>\{try\{markSeen\(\)/, 'markSeen must not recurse');
+ assert.match(title, /id="miss-entry" href="\.\/index\.html#compose=miss"/);
+ assert.match(title, /id="skip"/, 'SKIP stays available from the first frame');
+});
