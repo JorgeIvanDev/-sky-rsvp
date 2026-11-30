@@ -323,7 +323,7 @@ function boot(){
   const status = $('boardStatus')?.textContent || '';
   failed = failed || /^Score not posted|^Unverified flight/.test(status);
   note.hidden = false;
-  note.textContent = failed ? status || 'Could not post right now. Try again from MORE → Hall of Fame.' : 'On the Hall of Fame as ' + name + ' (sensor estimate, unverified).';
+  note.textContent = window.CNIDARIA_SANDBOX ? 'Preview mode: this is where ' + name + ' would join the Hall of Fame. Nothing is saved from previews.' : failed ? status || 'Could not post right now. Try again from MORE → Hall of Fame.' : 'On the Hall of Fame as ' + name + ' (sensor estimate, unverified).';
   xp.send('NAMED');
   $('cnName').hidden = true;
  }

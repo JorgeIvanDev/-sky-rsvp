@@ -26,7 +26,7 @@
   function mock(url,method){
     var path=url.pathname;
     blocked.push({method:method,path:path,at:Date.now()});
-    if(/\/rest\/v1\/cnidaria_scores$/.test(path))return respond(201,null);
+    if(method==='POST'&&/\/rest\/v1\/cnidaria_scores$/.test(path))return respond(201,null);
     if(/\/functions\/v1\//.test(path))return respond(503,{error:'Preview mode: invitations are not sent from previews.'});
     if(/\/rest\/v1\/rpc\//.test(path))return respond(403,{message:'Preview mode: challenges are not recorded from previews.'});
     if(/\/auth\/v1\//.test(path))return respond(403,{error:'Preview mode: sign-in is disabled in previews.'});
@@ -48,7 +48,8 @@
     var a=event.target&&event.target.closest&&event.target.closest('a[href]');
     if(!a)return;
     var href; try{href=new URL(a.getAttribute('href'),location.href)}catch(e){return}
-    if(href.hostname===BACKEND&&/\/auth\/v1\/authorize/.test(href.pathname)){
+    // Any auth link (including the preview build's rewritten sign-in path) stays on the page.
+    if(href.hostname===BACKEND&&/\/auth\/v1\//.test(href.pathname)){
       event.preventDefault();event.stopImmediatePropagation();
       blocked.push({method:'NAVIGATE',path:href.pathname,at:Date.now()});
       alert('Preview mode: Google sign-in is disabled here so nothing real is created. Try sign-in on the live site after the change ships.');
