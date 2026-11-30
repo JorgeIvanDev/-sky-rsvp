@@ -1,6 +1,11 @@
 /** CNIDARIA's existing threshold-based toss replay, extracted from tests/motion-regression.js.
  * Browser-safe and deterministic. A positive result is catch-like motion, NOT proof of a hand catch.
  */
+/** Landing impacts at or above 20 g fail closed as surface landings (GoVid v0.9 hard-crash rule,
+ * 16 g there). User-labeled iPhone traces: hand catches peaked at 58–71 m/s² (6–7 g); couch
+ * landings saturated near 264–277 m/s² (27–28 g). Hard catches are not verified catches either.
+ */
+export const HARD_IMPACT_MS2=20*9.80665;
 export function replay(samples){
  // Validate the complete trace before scoring; an early catch-like event must not mask corrupted trailing samples.
  if(!Array.isArray(samples))return {ok:false,reason:'invalid sensor sample'};
@@ -41,6 +46,7 @@ export function replay(samples){
   }else stable=0;
   if(seconds>.35&&seconds<=8&&m>16){
    if(freefall<250)return {ok:false,reason:'premature impact'};
+   if(m>=HARD_IMPACT_MS2)return {ok:false,reason:'hard impact'};
    if(!impactStart){impactStart=ms;firstFeet=feet}
    if(impactCount===0){strongAt=ms;strongFirstFeet=feet}
    impactCount++;
@@ -106,6 +112,7 @@ export function replayObserved(samples,options={}){
    if(lowRun>=32&&!lowBurstActive){lowBurstCount++;lowBurstActive=true;}
   }else{lowRun=0;lowBurstActive=false;}
   previousLow=s.m<2.5;
+  if(s.m>=HARD_IMPACT_MS2)return {ok:false,reason:'hard post-impact impact'};
   if(lowBurstCount>=2)return {ok:false,reason:'repeated post-impact low-g bursts'};
   if(lowRun>=48)quiet=true;
   if(s.m>16&&s.ms-lastHighMs>80)return {ok:false,reason:'separated post-impact spike'};

@@ -17,9 +17,12 @@ test('collector rejects duplicate and rounded-to-duplicate timestamps without ch
 
 test('collector rejects a nonfinite relative timestamp and remains usable',()=>{
  const trace=createMotionTrace();
- assert.equal(trace.add({timestamp:1e308,magnitude:9.8}),true);
+ // Absolute timestamps beyond safe-integer precision are not credible sensor time.
+ // The collector fails closed instead of storing an overflowing relative time.
+ assert.equal(trace.add({timestamp:1e308,magnitude:9.8}),false);
  assert.equal(trace.add({timestamp:1.7e308,magnitude:9.8}),false);
- assert.equal(trace.samples.length,1);
+ assert.equal(trace.samples.length,0);
+ assert.equal(trace.evaluate().reason,'invalid motion trace sample');
  trace.reset();
  assert.equal(trace.add({timestamp:100,magnitude:9.8}),true);
  assert.equal(trace.samples[0].ms,0);

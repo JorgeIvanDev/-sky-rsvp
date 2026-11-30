@@ -1,0 +1,93 @@
+# VERIFIED_FEATURES — what actually works, and how we know
+
+**A feature is never "working" because its source code exists.** Every status needs evidence.
+
+## Status vocabulary
+
+| Status | Meaning |
+| --- | --- |
+| **Working** | Verified end to end with evidence level A or B, on the platform noted. |
+| **Partially working** | Some paths verified; named paths broken or unverified. |
+| **Broken** | Verified to fail. |
+| **Untested** | Code and maybe unit tests exist, but no end-to-end evidence this cycle. |
+| **Abandoned** | Kept in the repository but not used by any user flow. |
+| **Planned** | Founder- or AI-proposed, not built. |
+
+## Evidence levels
+
+| Level | Evidence |
+| --- | --- |
+| **A** | Physical iPhone Safari or real users, with a screenshot, trace export or data record. |
+| **B** | Rendered browser automation (headless Chromium, iPhone 13 viewport) via `scripts/browser/`, with screenshots or measured DOM state. Simulated sensors where motion is involved. |
+| **C** | Automated unit or static tests only. |
+| **D** | Source exists; nothing else. |
+
+**No feature has level A evidence from this cycle.** Every row below still needs the physical
+checklist in [`RELEASE_GATES.md`](RELEASE_GATES.md).
+
+## Features (last verified 2026-11-24, branch `claude/cnidaria-vision-constitution-2ub5gx`)
+
+### Entry and title
+
+| Feature | Status | Evidence | Not yet verified |
+| --- | --- | --- | --- |
+| Cinematic title: abyss → cup rises → head-over-heels flip → jellyfish with centered heartbeat → wordmark → Start / Challenge / Options appear together at 10.8 s (5.8 s returning) | **Working** | B: frame sequence; mascot, heartbeat and wordmark share center x=195/390; menu opacity 0 until `intro-complete`, then 1; 0 page errors | WebKit rendering of 3D backface, glow and timing on iPhone |
+| Reduced-motion title | **Working** | B: final jellyfish and menu visible immediately, no animation | iOS Reduce Motion setting |
+| Invitation intro (`title.html?next=invitation-preview`) → REVEAL INVITATION | **Working** | B: kicker, flip without second cup face, top-level landing on `direct-challenge.html?preview=1` | iPhone |
+| START → Matrix curtain → game at top level | **Working** | B: curtain frames; top-level `index.html?play=1` ~2.9 s after tap; no white flash | iPhone, bfcache/back button |
+| Title CSS consolidation (36.5 → 19.6 KB) | **Working** | B: 0 computed-style differences (15 states × 4 viewports × 2 motion), 11 seeked frames pixel-identical | — |
+| Three.js title inside the game (`index.html?intro=1`) | **Abandoned** (dormant) | D | — |
+
+### Toss engine (one engine: `index.html` `motion()`; Gauntlet inline and full page load the same page)
+
+| Feature | Status | Evidence | Not yet verified |
+| --- | --- | --- | --- |
+| Launch, free-fall flight, height from time of flight | **Working** (simulated) | B: synthetic devicemotion tosses through the live page; C: motion suites | Real sensors, Safari 60 Hz timing, height vs tape measure |
+| Catch-like verdict with 350 ms settle observation, rebound rejection, fail-closed gaps | **Working** (simulated) | B, C | Real hand vs couch vs bed |
+| 20 g hard-impact gate (drop/surface landing) | **Working** (simulated) | B: couch landing → "Hard impact (26.9 g)"; C: before/after tests | Firm real catches at 5 ft; ±8 g accelerometers on older iPhones |
+| Flips (integrated rotation), landing grade, catch quality, skill score line | **Working** (simulated) | B: "SKILL 70/100 · CATCH 4.9/10 CUSHIONED · 1.1 FLIPS"; history and trace export include it | Real gyro units and saturation; whether the line is legible and fun |
+| Same engine inside the Gauntlet iframe | **Working** (desktop) | B: iframe loads `/index.html?play=1` with the engine | Motion permission inside an iframe on iOS |
+| Shared replay (`replayObserved`) agrees with the live engine on real catches | **Broken** for one labeled real catch | R11 | Needs full labeled traces |
+
+### Gauntlet and friends
+
+| Feature | Status | Evidence | Not yet verified |
+| --- | --- | --- | --- |
+| Signed-out PLAY NOW (no authentication before gameplay) | **Working** | B: PLAY NOW precedes sign-in, opens `index.html?play=1` top level, Enable Motion present | iPhone |
+| Signed-out challenge link | **Working** | B: explains sign-in, PLAY NOW hint, Accept/Decline disabled; OAuth `redirect_to` keeps `?challenge=` | Real Google round trip |
+| Invitation demo preview (`direct-challenge.html?preview=1`) | **Working** | B | — |
+| Google sign-in round trip, session persistence, sign-out | **Untested** | C: OAuth contract tests | Real accounts on Safari |
+| Create / share / accept / decline a direct challenge; score submission; rematch; archive | **Untested** this cycle | C: `direct-challenge*.test.mjs`, `gauntlet-*.test.mjs` | Two real accounts, two phones |
+| Hall of Fame live read | **Working** | B: live read-only GET, 15 ranked players | iPhone foreground/background |
+| Hall of Fame offline fallback | **Working** | B: "Could not refresh: Failed to fetch" + retry | — |
+| Score posting to Hall of Fame | **Untested** this cycle | Writes deliberately blocked during verification; C | Real toss on iPhone |
+| Hall of Fame ranks genuine skill | **Broken** by design choice | R12: ranks raw height (live #1 = 23.5 ft) | Founder decision |
+
+### Connection
+
+| Feature | Status | Evidence | Not yet verified |
+| --- | --- | --- | --- |
+| "I miss you" dare link: create, open, see message, reply button | **Working** | B: recipient sees "Jorge misses Mom!", message, ACCEPT THE TOSS DARE, reply | Native share sheet, Messages/WhatsApp preview |
+| Event invitations: create, reveal after one attempt, RSVP, host dashboard | **Partially working** | F·H: real Thanksgiving invitations in use; CI live RSVP smoke workflow exists; not re-run this cycle (production writes) | Full flow on iPhone |
+| Event room, potluck, chat | **Untested** | C: schema and authorization tests | Real hosts and guests |
+| Location check-in for real meetings | **Planned** | Simulated only (`meeting-checkin.html`) | — |
+
+### Prototypes and later phases
+
+| Feature | Status | Evidence |
+| --- | --- | --- |
+| Hunt Mode | **Untested** prototype (local only) | Loads, 0 errors; C |
+| Natas assistant | **Untested** prototype | Loads, 0 errors; C (intents, multilingual safety) |
+| Natas living host, status vocabulary | **Planned** | FOUNDER_VISION |
+| Sonic identity | **Planned** | FOUNDER_VISION |
+| CNT lab, lock-to-meet demo | **Untested** prototype (simulated) | Loads, 0 errors; C |
+| Multiplayer meeting beta | **Untested** this cycle | 2026-11-13 AI audit reports two accounts completed a meeting (unverified claim) |
+| Wallet vault, BIP32, wallet-link protocol | **Abandoned** prototypes | C only; no UI |
+| GoVid iOS app | **Untested** | Needs Xcode and an iPhone |
+| cnidaria-oneqr donation page | **Untested** | Not built this cycle |
+
+## Update rules
+
+- Change a status only with evidence, and write the date and evidence level.
+- Never downgrade a **Working** feature to ship something new. If a change breaks one, stop and fix it, or record a regression.
+- Promote to level A only with a physical-device artifact.

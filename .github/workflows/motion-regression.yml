@@ -13,12 +13,15 @@ on:
       - 'tests/historical-labeled-motion-evidence.test.mjs'
       - 'tests/labeled-catch-examples.json'
       - 'cnidaria-motion-core.mjs'
+      - 'cnidaria-toss-analysis.mjs'
+      - 'tests/toss-engine-recovery.test.mjs'
       - 'cnidaria-motion-core.test.mjs'
       - 'cnidaria-freefall-continuity.test.mjs'
       - 'motion-impact-boundary.test.mjs'
       - 'motion-early-impact-anchor.test.mjs'
       - 'cnidaria-observation-timeout.test.mjs'
       - 'motion-trace-overflow.test.mjs'
+      - 'tests/motion-overflow-regression.test.cjs'
       - 'tests/motion-invalid-trace-regression.test.mjs'
       - 'tests/motion-observation-boundaries.test.mjs'
       - 'tests/motion-collector-integrity.test.mjs'
@@ -39,12 +42,15 @@ on:
       - 'tests/historical-labeled-motion-evidence.test.mjs'
       - 'tests/labeled-catch-examples.json'
       - 'cnidaria-motion-core.mjs'
+      - 'cnidaria-toss-analysis.mjs'
+      - 'tests/toss-engine-recovery.test.mjs'
       - 'cnidaria-motion-core.test.mjs'
       - 'cnidaria-freefall-continuity.test.mjs'
       - 'motion-impact-boundary.test.mjs'
       - 'motion-early-impact-anchor.test.mjs'
       - 'cnidaria-observation-timeout.test.mjs'
       - 'motion-trace-overflow.test.mjs'
+      - 'tests/motion-overflow-regression.test.cjs'
       - 'tests/motion-invalid-trace-regression.test.mjs'
       - 'tests/motion-observation-boundaries.test.mjs'
       - 'tests/motion-collector-integrity.test.mjs'
@@ -80,6 +86,9 @@ jobs:
       - name: Fail closed on truncated motion trace capacity
         if: ${{ !cancelled() }}
         run: node --test motion-trace-overflow.test.mjs
+      - name: Reject overflowed live acceleration and rotation magnitudes
+        if: ${{ !cancelled() }}
+        run: node --test tests/motion-overflow-regression.test.cjs
       - name: Reject corrupted motion trace attempts until reset
         if: ${{ !cancelled() }}
         run: node --test tests/motion-invalid-trace-regression.test.mjs
@@ -95,6 +104,9 @@ jobs:
       - name: Check synthetic rebound and closing-frame coverage
         if: ${{ !cancelled() }}
         run: node --test tests/motion-impact-coverage.test.mjs
+      - name: Recovered GoVid rotation, landing grade, 20 g gate and skill score
+        if: ${{ !cancelled() }}
+        run: node --test tests/toss-engine-recovery.test.mjs
       - name: Run motion regression checks
         if: ${{ !cancelled() }}
         run: node tests/motion-regression.js

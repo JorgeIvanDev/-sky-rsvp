@@ -1,0 +1,12 @@
+const {chromium,devices}=require('playwright');
+(async()=>{const b=await chromium.launch();const c=await b.newContext({...devices['iPhone 13'],deviceScaleFactor:2});const errs=[];
+await c.route('https://hwkxuczipnaqzhbnaurw.supabase.co/**',r=>['GET','HEAD','OPTIONS'].includes(r.request().method())?r.continue():r.fulfill({status:403,body:'{}'}));
+const [base,out]=process.argv.slice(2);const p=await c.newPage();p.on('pageerror',e=>errs.push(String(e)));
+await p.goto(base+'/index.html?play=1');await p.waitForTimeout(800);
+await p.evaluate(()=>{const d=document.getElementById('missYouHeading')?.closest('details');if(d)d.open=true;document.getElementById('missYouMode').scrollIntoView()});
+await p.fill('#missSender','Jorge');await p.fill('#missRecipient','Mom');await p.click('#missCreate');
+const link=await p.inputValue('#missLink');const status=await p.textContent('#missStatus');
+const q=await c.newPage();q.on('pageerror',e=>errs.push(String(e)));await q.goto(link);await q.waitForTimeout(1200);
+const incoming=await q.evaluate(()=>({url:location.pathname,visible:!document.getElementById('missIncoming').classList.contains('hidden'),from:document.getElementById('missIncomingFrom').textContent,message:document.getElementById('missIncomingMessage').textContent,reply:!!document.getElementById('missReply'),play:document.getElementById('missJump')?.textContent}));
+await q.evaluate(()=>document.getElementById('missIncoming').scrollIntoView());await q.screenshot({path:out+'/i-miss-you-incoming.png'});
+console.log(JSON.stringify({linkShape:link.replace(/#miss=.*/,'#miss=…'),status,incoming,errors:errs}));await b.close()})();

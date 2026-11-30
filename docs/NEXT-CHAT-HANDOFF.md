@@ -1,6 +1,6 @@
 # CNIDARIA — next-chat rescue handoff
 
-**Read this before changing code.** Repo: `JorgeIvanDev/-sky-rsvp` · Live: https://jorgeivandev.github.io/-sky-rsvp/ · Supabase project: `hwkxuczipnaqzhbnaurw`.
+**Read the founder's [constitution](CNIDARIA-CONSTITUTION.md) and [`AGENTS.md`](../AGENTS.md) first; they take precedence over this handoff.** Then read this before changing code. Repo: `JorgeIvanDev/-sky-rsvp` · Live: https://jorgeivandev.github.io/-sky-rsvp/ · Supabase project: `hwkxuczipnaqzhbnaurw`.
 
 ## Soul and product promise
 CNIDARIA is a playful, scrappy, social **phone-motion game that brings people together**: play, challenge someone, reconnect, send a personal invitation, show up in real life. The emotional core is **“I miss you”** and a challenge as an excuse to connect. The mascot **Natas** is the oddball squid/coffee-cup friend. Keep the **original CNIDARIA logo** and the new **cinematic black-and-neon-green, Matrix-like code-rain opening**; the user loves this opening. Relevant assets: `assets/cnidaria-original-logo.svg`, `assets/cnidaria-jellyfish-green.svg`, `assets/natas-gauntlet-preview.svg`. Preserve the playful humor, luminous nautical/analog-green visual character, and mobile-first, Apple-simple navigation. Do not bury normal actions under nested screens. Game-first, not wallet-first. Motto: **designed obsolescence, obsoleted**.

@@ -1,6 +1,8 @@
 # CNIDARIA — Soul, Vision & Build Handoff
 Updated: 2026-11-17
 
+> The founder's [constitution](CNIDARIA-CONSTITUTION.md) (2026-11-24) takes precedence over this handoff where they differ.
+
 ## North star
 CNIDARIA turns a playful physical action into human connection. Toss, catch, challenge a friend, unlock an invitation, and meet in real life. Game first; everything else grows from it. Make the experience child-simple, delightful, fast, and unmistakably playful, without hiding safety or privacy limitations.
 

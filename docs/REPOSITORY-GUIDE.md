@@ -21,7 +21,7 @@ The root keeps browser entry points and shared ES modules because GitHub Pages c
 - Keep prototypes labeled; never claim server-backed multiplayer for local previews.
 - Never commit credentials, guest PII, private wallet keys or precise child locations.
 - Prefer grouping new test fixtures under `tests/` and new explanatory documents under `docs/`.
-- Before merging, run `node --test *.test.mjs tests/*.test.mjs` and review Actions.
+- Before merging, run `node --test *.test.mjs tests/*.test.mjs tests/*.test.cjs rsvp/*.test.mjs wallet/*.test.mjs` and review Actions, including the Full regression suite.
 
 ## Release checklist
 

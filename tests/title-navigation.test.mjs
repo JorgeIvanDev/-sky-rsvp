@@ -7,7 +7,8 @@ const challenges=readFileSync(new URL('../direct-challenge.html',import.meta.url
 test('cinematic intro preserves original game entry and visible account route',()=>{
  assert.match(title,/id="start" href="\.\/index\.html\?play=1"/);
  assert.match(title,/id="account-entry" href="\.\/direct-challenge\.html"/);
- assert.match(title,/SIGN IN · MY CHALLENGES & ARCHIVES/);
+ // The founder-approved label (00e5803) frames sign-in as part of challenging a friend.
+ assert.match(title,/id="account-entry" href="\.\/direct-challenge\.html"[^>]*>⚔ CHALLENGE A FRIEND/);
  assert.match(title,/cnidaria-original-logo\.svg/);
 });
 test('game exposes invitation shortcut and Hall of Fame without requiring toss',()=>{
