@@ -106,11 +106,12 @@ let gentleSettleSamples=0,strongImpactAt=0,strongFirstFeet=0,lastFlightOutcome=n
 let impactLowBurstCount=0,impactLowBurstActive=false,impactLowBurstStart=0,impactLowBurstPrevious=0;
 function beginImpactReview(feet,now){
  if(state!=='flying')return;
+ const SETTLE_WINDOW_MS=1000; // keep equal to motion(): how long a catch may take to come to rest in the hands (R15)
  state='impact-review';impactReviewAt=now;impactReviewFeet=feet;impactReviewSamples=0;impactStableSamples=0;impactStableAt=0;impactReboundLowSamples=0;impactReboundDetected=false;impactLowBurstCount=0;impactLowBurstActive=false;impactLowBurstStart=0;impactLowBurstPrevious=0;
  clearTimeout(flightWatchdog);flightWatchdog=null;
  $('status').textContent='IMPACT DETECTED · REVIEWING';
  clearTimeout(impactReviewTimer);
- impactReviewTimer=setTimeout(()=>{if(state==='impact-review'){flightFailureReason='Post-impact sample timeout: hand catch unverified';complete(impactReviewFeet,false)}},650);
+ impactReviewTimer=setTimeout(()=>{if(state==='impact-review'){flightFailureReason='Post-impact sample timeout: hand catch unverified';complete(impactReviewFeet,false)}},SETTLE_WINDOW_MS+300);
 }
 // Skill grading (rotation, landing, catch quality) is optional: the verdict never depends on it loading.
 let tossAnalysis=null;import('./cnidaria-toss-analysis.mjs').then(module=>{tossAnalysis=module}).catch(()=>{tossAnalysis=null});
@@ -126,6 +127,8 @@ function motion(e){
  const spin=Number.isFinite(rawSpin)?rawSpin:0;motionTrace.push({ms:Math.round(now),state,g:Number(m.toFixed(2)),spin:Number(spin.toFixed(1))});if(motionTrace.length>1200)motionTrace.shift();
  // GoVid v0.9 hard-crash rule (20 g here): a sensor-saturating landing is a surface, not a cushioned catch.
  const HARD_IMPACT_MS2=196.133;
+ // How long a catch may take to come to rest in the hands (R15). The first 350 ms are always observed.
+ const SETTLE_WINDOW_MS=1000;
  if(state==='impact-review'){
    if(now-lastMotionAt>100){flightFailureReason='Post-impact sensor gap: catch unverified';complete(impactReviewFeet,false);return}
    if(m>=HARD_IMPACT_MS2){flightFailureReason='Hard impact ('+(m/9.80665).toFixed(1)+' g): likely a surface landing. Cushion the catch; catch unverified';complete(impactReviewFeet,false);return}
@@ -150,7 +153,9 @@ function motion(e){
    if(impactReboundDetected){flightFailureReason='Rebound after impact: possible couch landing; catch unverified';complete(impactReviewFeet,false);return}
    $('status').textContent='IMPACT · CHECKING SETTLE';
    $('detail').textContent='Collecting post-impact motion ('+Math.round(now-impactReviewAt)+' ms)';
-   if(now-impactReviewAt>=350){if(impactReviewSamples<8){flightFailureReason='Post-impact sample coverage insufficient: hand catch unverified';complete(impactReviewFeet,false)}else if(impactStableSamples<3){flightFailureReason='Post-impact motion did not settle: hand catch unverified';complete(impactReviewFeet,false)}else{flightFailureReason='Impact observed; hand catch cannot be verified from motion alone';complete(impactReviewFeet,true)}}
+   // Real cushioned catches keep moving past 350 ms (founder's labeled iPhone catch: 1.17-1.39 g at 350 ms), so keep
+   // observing up to SETTLE_WINDOW_MS for three adjacent near-gravity readings. Never settling still fails closed.
+   if(now-impactReviewAt>=350){if(impactReviewSamples<8){flightFailureReason='Post-impact sample coverage insufficient: hand catch unverified';complete(impactReviewFeet,false)}else if(impactStableSamples>=3){flightFailureReason='Impact observed; hand catch cannot be verified from motion alone';complete(impactReviewFeet,true)}else if(now-impactReviewAt>=SETTLE_WINDOW_MS){flightFailureReason='Post-impact motion did not settle: hand catch unverified';complete(impactReviewFeet,false)}}
    return;
  }
  // A flight must follow a recent launch impulse; a stationary low-gravity glitch is not a toss.
