@@ -9,8 +9,11 @@ import {readFileSync} from 'node:fs';
 const html=readFileSync(new URL('../direct-challenge.html',import.meta.url),'utf8');
 
 test('signed-out challenge link never stays on Loading invitation',()=>{
- assert.match(html,/if\(session\)\{run\(refresh\);if\(invite\)run\(preview\)\}else\{\$\('identity'\)\.textContent='Sign in with Google to create or accept a challenge';/);
- assert.match(html,/if\(invite\)\{\$\('details'\)\.textContent='A friend challenged you\. Sign in with Google to see the challenge and accept or decline\. This invitation stays saved through sign-in\.';\$\('accept'\)\.disabled=\$\('decline'\)\.disabled=true;/);
+ assert.match(html,/if\(session\)\{run\(refresh\);if\(invite\)run\(preview\)\}if\(!session\)\{\$\('identity'\)\.textContent='Sign in with Google to create or accept a challenge';/);
+ assert.match(html,/if\(c&&typeof offerResume==='function'\)await offerResume\(\)/,'signed-in friends are offered their saved toss with the invitation');
+ assert.match(html,/if\(invite\)showPlayFirst\(\)/);
+ assert.match(html,/\$\('details'\)\.textContent='A friend challenged you\. Play first, no account needed\. Sign in with Google only to see the challenge and lock in your score\. This invitation stays saved through sign-in\.'/);
+ assert.match(html,/\$\('accept'\)\.disabled=\$\('decline'\)\.disabled=true;/);
  assert.match(html,/PLAY NOW needs no account\./);
 });
 

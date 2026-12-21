@@ -4,7 +4,12 @@ Order follows the founder's priority (FOUNDER_VISION): **the game and the comple
 human-to-human loop first.** Nothing in a later stage starts while an earlier stage has open
 release-gate failures. Tags: **F** founder, **F·H** founder via handoff, **AI** proposal.
 
-## Now: stabilize and prove the loop on a real iPhone
+## Now: feel the four moments on a real iPhone
+
+0. Try the isolated preview of `claude/cnidaria-four-moments` on an iPhone; approve or redirect the choreography (copy, timings, Natas poses). **F**
+   - **2026-11-30:** the founder connected Vercel to GitHub (project `cnidaria-preview`; the token request stays declined). PR #3 carries `vercel.json`, so each push to the branch builds a sandboxed, ad-free preview. **Live 2026-12-16 at https://cnidaria-preview.vercel.app** (public, sandboxed, verified headless). Next: the founder opens it on an iPhone. Dashboard settings that keep `main` and branches without the sandbox build from deploying: `scripts/preview/README.md`. Previews always run sandboxed: no production writes.
+
+## Then: stabilize and prove the loop on a real iPhone
 
 1. Run the physical iPhone Safari checklist in `RELEASE_GATES.md`; record level-A evidence in `VERIFIED_FEATURES.md`. **F**
 2. Two accounts, two phones: create → share → open signed out → sign in → accept → both toss → compare → rematch. **F**
@@ -14,7 +19,7 @@ release-gate failures. Tags: **F** founder, **F·H** founder via handoff, **AI**
 
 ## Next: make the loop feel connected and credible
 
-1. Founder decision on Hall of Fame and Gauntlet ranking by skill (R12). If approved: a reviewed, non-destructive Supabase migration that keeps every existing score. **F** decision / **AI** proposal
+1. Hall of Fame scores height **and** skill: spin plus sideways travel (FV-21, founder direction 2026-12-21). Next: founder picks weights and defines "slide"; calibrate the sideways estimate with tape-measured iPhone throws; then a reviewed, non-destructive Supabase migration that keeps every existing score. **F** direction / **AI** proposal
 2. Founder review of skill score weights, target zone and 6.5 ft ceiling. **AI** proposal
 3. One obvious home for "my challenges" and "my invitations" without faking a unified inbox. **F·H**
 4. Retire or clearly label dormant components (`index.html#titleScreen`, legacy calibration replay) once their tests are migrated. **AI**
