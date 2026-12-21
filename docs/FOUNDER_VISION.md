@@ -64,6 +64,7 @@ independently verified physical actions.
 | FV-18 | **Friends play before signing in.** Authentication preserves their score, the challenge and their original intent. | F (2026-11-30) | `tests/journey-intent.test.mjs`, `scripts/browser/journey-gauntlet-play-first.cjs` |
 | FV-19 | **"I miss you" is an independent social action** and never requires gameplay. | F (2026-11-30) | `tests/stage-experience.test.mjs`, `scripts/browser/journey-connect.cjs` |
 | FV-20 | **Four moments: Arrive, Play, Result, Connect**, choreographed as one living organism. One canonical state machine; every event has a beginning, duration and conclusion; nothing appears prematurely, overlaps important information or competes for attention; no duplicate transitions, conflicting animations, stale states or interrupted journeys. Returning players can skip the cinematic; direct links bypass unnecessary intros; all modes share one motion evaluation and scoring; Natas complements rather than obstructs; developer diagnostics stay separate; existing features are preserved without cluttering play; prepare for the original sonic identity; previews are isolated, ad-free and never write production data. | F (2026-11-30) | `cnidaria-experience.mjs`, `tests/experience-state-machine.test.mjs`, `tests/stage-experience.test.mjs` |
+| FV-21 | **The Hall of Fame scores both height and skill.** Skill includes spin and how far the phone travels from where it was thrown: "what if I throw it up and to the side, so I have to run and catch it? … And slide." Weights not yet chosen; "slide" not yet defined. | F (2026-12-21) | Not implemented; resolves the direction of R12 |
 
 ## Recorded creative direction, for later implementation (F, 2026-11-24)
 
@@ -89,7 +90,8 @@ These came from AI sessions. They may be in the code, but they are not founder-a
 | --- | --- | --- |
 | Skill score weights (target 40 / catch 35 / spin 15 / flight 10), 1.5 ft target zone, 6.5 ft safe ceiling, credit capped at one flip | AI, 2026-11-24 (in response to FV-08/FV-09) | Shown locally on the result screen only; constants in `cnidaria-toss-analysis.mjs` |
 | 20 g hard-impact gate (GoVid used 16 g) | AI, 2026-11-24, from labeled traces | Live in both engines; calibrate with more labeled iPhone traces |
-| Hall of Fame and Gauntlet ranked by skill instead of height/airtime | AI | Needs a reviewed Supabase migration; not started |
+| Hall of Fame and Gauntlet ranked by skill instead of height/airtime | AI | **Superseded** by FV-21 (height and skill together) |
+| FV-21 guardrails: height points capped; sideways-travel points capped at a step or two (about 1.5 m) so nobody sprints; no credit for dives or slides on the ground; a hard landing or a drop scores 0; "clear space, soft ground" copy. Sideways travel estimated from the sideways push at launch × flight time, labeled a sensor estimate and calibrated with tape-measured iPhone throws before it ranks anyone | AI, 2026-12-21 | Proposed to the founder; not built. GoVid subtracted points for drift (`−6·drift`); FV-21 rewards it instead |
 | Show only Start Game when the intro finishes | AI release manager, 2026-11-18 | **Superseded** by FV-02, which keeps all three buttons |
 | Wallet-first architecture (`wallet-first-security.md`) | AI, 2026-11-03 | **Superseded** by the game-first direction in the constitution |
 | GoVid score `30·height + 12·spin + 8·quality − 6·drift` | GoVid v0.9 (2025) | **Superseded**: rewards height without limit, against FV-08 |

@@ -19,7 +19,7 @@ release-gate failures. Tags: **F** founder, **F·H** founder via handoff, **AI**
 
 ## Next: make the loop feel connected and credible
 
-1. Founder decision on Hall of Fame and Gauntlet ranking by skill (R12). If approved: a reviewed, non-destructive Supabase migration that keeps every existing score. **F** decision / **AI** proposal
+1. Hall of Fame scores height **and** skill: spin plus sideways travel (FV-21, founder direction 2026-12-21). Next: founder picks weights and defines "slide"; calibrate the sideways estimate with tape-measured iPhone throws; then a reviewed, non-destructive Supabase migration that keeps every existing score. **F** direction / **AI** proposal
 2. Founder review of skill score weights, target zone and 6.5 ft ceiling. **AI** proposal
 3. One obvious home for "my challenges" and "my invitations" without faking a unified inbox. **F·H**
 4. Retire or clearly label dormant components (`index.html#titleScreen`, legacy calibration replay) once their tests are migrated. **AI**
