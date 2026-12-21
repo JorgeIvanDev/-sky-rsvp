@@ -83,3 +83,11 @@ test('Arrive: returning players get the short intro across visits; I miss you is
  assert.match(title, /id="miss-entry" href="\.\/index\.html#compose=miss"/);
  assert.match(title, /id="skip"/, 'SKIP stays available from the first frame');
 });
+
+test('R16: MORE works from the result screen, and small controls get a finger-sized hit area',()=>{
+ // Found on a real iPhone 2026-12-21: MORE on the result switched state but the result overlay stayed on top.
+ assert.match(stage, /id="cnResultMore"/);
+ assert.match(stage, /\$\('cnResultMore'\)\.addEventListener\('click', \(\) => xp\.send\('MORE'\)\)/);
+ assert.match(css, /html\.cn-more #result\{display:none!important\}/, 'the result must step aside for MORE');
+ assert.match(css, /:is\(#cnStage,#result\) :is\(\.cn-pill,\.cn-text\)::after\{content:"";position:absolute;inset:-8px -6px\}/);
+});

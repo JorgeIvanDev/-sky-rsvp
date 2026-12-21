@@ -81,6 +81,11 @@ html[data-natas-pose="host"] body > .logo .logo-tank{animation:cnNatasBob 3.2s e
 /* ---------- Result: choreographed beats; nothing appears before its moment ---------- */
 html.stage-on #result{z-index:10;padding:calc(92px + var(--cn-safe-top)) 20px calc(20px + var(--cn-safe-bottom));align-items:flex-start}
 html.stage-on #result.fail{animation-iteration-count:1}
+/* MORE from the result screen: the result must step aside, or the tap looks like it did nothing (R16). */
+html.cn-more #result{display:none!important}
+/* Small pills and text buttons keep their look but get a finger-sized hit area. */
+:is(#cnStage,#result) :is(.cn-pill,.cn-text){position:relative}
+:is(#cnStage,#result) :is(.cn-pill,.cn-text)::after{content:"";position:absolute;inset:-8px -6px}
 html.stage-on #result .inner{max-width:460px}
 html.stage-on #verdict{font-size:clamp(26px,7.6vw,36px);line-height:1.08;margin:14px 0 8px}
 html.stage-on #result .number{font-size:clamp(64px,20vw,96px)}
