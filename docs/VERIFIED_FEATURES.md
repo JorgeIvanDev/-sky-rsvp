@@ -22,7 +22,7 @@
 | **C** | Automated unit or static tests only. |
 | **D** | Source exists; nothing else. |
 
-**No feature has level A evidence from this cycle.** Every row below still needs the physical
+**First level-A evidence: a tester on a real iPhone, 2026-12-21** (preview `ac0e9b9`): the flow was clear and dares worked; catches and MORE on the result were broken (R15, R16). Every other row still needs the physical
 checklist in [`RELEASE_GATES.md`](RELEASE_GATES.md).
 
 ## Features (last verified 2026-11-24, branch `claude/cnidaria-vision-constitution-2ub5gx`)
@@ -43,15 +43,15 @@ checklist in [`RELEASE_GATES.md`](RELEASE_GATES.md).
 | Feature | Status | Evidence | Not yet verified |
 | --- | --- | --- | --- |
 | One continuous journey: cinematic → START → curtain → stage → toss → result → dare → TOSS AGAIN | **Working** (simulated) | B: `journey-full.cjs` video and 16 frames; state history in canonical order; 0 page errors | iPhone Safari timing, haptics of the transition |
-| Play on one screen: TAP TO ARM asks permission and arms in one tap; ready, arming, armed, flight and landing each have their own copy, button and Natas pose | **Working** (simulated) | B: `journey-play-result.cjs` frames; state machine history | The real iOS permission prompt inside the tap |
+| Play on one screen: TAP TO ARM asks permission and arms in one tap; ready, arming, armed, flight and landing each have their own copy, button and Natas pose | **Working** (A, real iPhone 2026-12-21: the tester always knew what to do next) | B: `journey-play-result.cjs` frames; state machine history | The real iOS permission prompt inside the tap |
 | Result beats (height counts up, verdict, reason, detail, actions); actions inert until revealed; Natas in the corner and hidden while scrolling | **Working** | B: frames at each beat; overlap check found no Natas/text intersections | Small iPhones (SE) |
 | TOSS AGAIN returns to ready and waits for a deliberate tap | **Working** | B + C | — |
 | Name later: Hall of Fame name asked only after a catch-like toss | **Working** (sandbox) | B: name saved, confirmation shown, the POST answered by the sandbox | A real post from the live site |
-| Toss dares: send, open straight into the dare, play without account, head-to-head headline, REMATCH | **Working** (simulated) | B: `journey-connect.cjs` A→B | Real share sheet and Messages link previews |
+| Toss dares: send, open straight into the dare, play without account, head-to-head headline, REMATCH | **Working** (A: sent from a real iPhone, 2026-12-21) | A: tester "challenge a friend did work"; B: `journey-connect.cjs` A→B | Real share sheet and Messages link previews |
 | "I miss you" without gameplay: from MORE, title Options, dares, results and `#compose=miss`; incoming card replies without playing | **Working** | B: recipient replied "I miss you too, Mom!" with no toss | Native share sheet |
 | Gauntlet play-first: PLAY FIRST signed out → stage → LOCK IN → sign-in → ACCEPT & REVIEW → prefilled form → explicit submit | **Working** (mocked backend) | B: `journey-gauntlet-play-first.cjs` on a production-identical origin with every backend call mocked; submit body carried the saved 1050 ms | Real Google sign-in on Safari and the real RPCs |
 | Returning players get the short intro across visits | **Working** | B: menu at 5.8 s on the second visit | — |
-| MORE library behind the stage; diagnostics need `?debug=1` | **Working** | B: MORE frame; C: CSS/debug guards | — |
+| MORE library behind the stage; diagnostics need `?debug=1` | **Partially working**: MORE from the result screen did nothing on an iPhone (A, 2026-12-21, R16); fixed in PR #3 (B) | B: MORE frame, result MORE → MORE → BACK; C: CSS/debug guards | iPhone after the fix |
 | Preview sandbox: backend writes answered locally off production | **Working** | B: sandbox log showed the blocked POST; C: `tests/sound-and-sandbox.test.mjs` | — |
 | Vercel preview deployments: https://cnidaria-preview.vercel.app (`vercel.json`, `scripts/preview/build.mjs`) | **Working** (headless; verified 2026-12-16) | B, on the live deployment of `ac0e9b9`: `/preview.json` names the commit; preview headers served; adversarial run on all 11 pages: only `GET cnidaria_leaderboard` reached Supabase, a network-level safety net caught 0 writes, no third-party hosts (no Vercel toolbar); `journey-full.cjs` ran the canonical state history with 0 page errors. Vercel never built `main` or PR #2 (no Vercel status on their commits). C: `tests/preview-deploy.test.mjs` | Opening it on an iPhone (level A) |
 | Sonic identity cues | **Planned** (architecture ready, silent) | C | Original sounds |
@@ -61,7 +61,7 @@ checklist in [`RELEASE_GATES.md`](RELEASE_GATES.md).
 | Feature | Status | Evidence | Not yet verified |
 | --- | --- | --- | --- |
 | Launch, free-fall flight, height from time of flight | **Working** (simulated) | B: synthetic devicemotion tosses through the live page; C: motion suites | Real sensors, Safari 60 Hz timing, height vs tape measure |
-| Catch-like verdict with 350 ms settle observation, rebound rejection, fail-closed gaps | **Working** (simulated) | B, C | Real hand vs couch vs bed |
+| Catch-like verdict: settle observed for 350 ms to 1 s, rebound rejection, fail-closed gaps | **Broken on iPhone 2026-12-21** (A: every real catch read "no catch", R15); fix in PR #3, **unverified on device** | A: tester; B, C: labeled real catch now credited | A real catch credited on an iPhone; couch and bed drops still rejected |
 | 20 g hard-impact gate (drop/surface landing) | **Working** (simulated) | B: couch landing → "Hard impact (26.9 g)"; C: before/after tests | Firm real catches at 5 ft; ±8 g accelerometers on older iPhones |
 | Flips (integrated rotation), landing grade, catch quality, skill score line | **Working** (simulated) | B: "SKILL 70/100 · CATCH 4.9/10 CUSHIONED · 1.1 FLIPS"; history and trace export include it | Real gyro units and saturation; whether the line is legible and fun |
 | Same engine inside the Gauntlet iframe | **Working** (desktop) | B: iframe loads `/index.html?play=1` with the engine | Motion permission inside an iframe on iOS |
